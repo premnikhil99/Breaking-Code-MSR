@@ -1,0 +1,79 @@
+{
+  "generated_at_utc": "2026-11-10T04:04:47.600688+00:00",
+  "dataset": "ShyAgarwal/specmine spec_files + spec_content_features",
+  "dataset_revision": "ca682c69725fd476cd8a44bf39f1a4ba6969e67c",
+  "source_spec_file_rows": 470795,
+  "analysis_window": {
+    "start_inclusive": "2025-09-01",
+    "end_exclusive": "2026-07-01"
+  },
+  "crawl_end_inclusive": "2026-07-11",
+  "timestamp_timezone": "UTC",
+  "generic_path_buckets_dropped": [
+    "adhoc_other",
+    "specs_generic",
+    "docs_embedded",
+    "root_bare"
+  ],
+  "caffeine_dropped": true,
+  "template_repositories_dropped": true,
+  "undated_policy": "drop row if either first-commit or last-commit timestamp is missing",
+  "cross_tool_deduplication": {
+    "key": [
+      "repo_name",
+      "file_content_sha"
+    ],
+    "primary_order": "earliest file_first_commit_at",
+    "primary_tie_policy": "exclude content groups whose earliest timestamp is tied across tools",
+    "tie_audit_file": "dedupe_tie_audit.csv",
+    "tie_groups": 32,
+    "tie_candidate_copy_count": 86,
+    "tie_break_sensitivity": "lexicographically smallest file_url_sha16",
+    "plan_feasibility_pair_count": 22604,
+    "this_run_all_date_pair_count": 22591,
+    "this_run_all_date_repository_count": 22382,
+    "analysis_window_pair_count": 21681,
+    "analysis_window_repository_count": 21485,
+    "tie_break_analysis_window_pair_count": 21695
+  },
+  "caffeine_sensitivity": {
+    "included": true,
+    "all_date_pair_count": 36340,
+    "analysis_window_pair_count": 35430,
+    "outputs": [
+      "sensitivity_pairs_with_caffeine.parquet",
+      "summary_by_month_with_caffeine.csv"
+    ]
+  },
+  "section_markers": [
+    "has_ears",
+    "has_gherkin",
+    "has_user_story",
+    "has_requirements",
+    "has_acceptance_criteria",
+    "has_user_scenarios",
+    "has_non_goals",
+    "has_out_of_scope",
+    "has_overview",
+    "has_success_criteria",
+    "has_edge_cases",
+    "has_open_questions",
+    "has_dependencies",
+    "has_purpose",
+    "has_mandatory_marker"
+  ],
+  "outputs": [
+    "cleaned_spec_files_all_time.parquet",
+    "analysis_window_spec_files.parquet",
+    "repository_tool_pairs.parquet",
+    "repository_tool_pairs.csv",
+    "filtering_counts.csv",
+    "summary_by_tool.csv",
+    "summary_by_month.csv",
+    "repository_tool_pairs_tie_break_sensitivity.parquet",
+    "summary_by_month_tie_break_sensitivity.csv",
+    "sensitivity_pairs_with_caffeine.parquet",
+    "summary_by_month_with_caffeine.csv",
+    "dedupe_tie_audit.csv"
+  ]
+}
