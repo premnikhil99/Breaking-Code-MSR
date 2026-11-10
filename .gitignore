@@ -1,3 +1,16 @@
 .cache/
 __pycache__/
 .DS_Store
+.venv/
+
+# Local RQ1 research notes and presentation drafts
+/docs/rq1-*.md
+/scripts/plot_rq1_slides.py
+/docs/figures/rq1-slides/
+
+# Optional presentation exports (track analysis PNGs only)
+/docs/figures/rq1-*.svg
+/docs/figures/rq1-*.html
+
+# Pinned Kiro source cache; analyze_rq1.py downloads it when absent
+/data/rq1/kiro-source/

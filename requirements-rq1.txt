@@ -1,0 +1,4 @@
+# Additional analysis/plotting dependencies; tested versions in analysis_metadata.json.
+-r requirements.txt
+matplotlib>=3.9,<4
+pytz>=2024.1

@@ -1,0 +1,11 @@
+month,spec_tool,new_pairs,monthly_total,share_new,cumulative_window,pre_window_pairs,cumulative_all_history
+2025-09,kiro,3,3,1.0,3,2,5
+2025-10,kiro,9,9,1.0,12,2,14
+2025-11,kiro,8,8,1.0,20,2,22
+2025-12,kiro,16,16,1.0,36,2,38
+2026-01,kiro,12,12,1.0,48,2,50
+2026-02,kiro,2,2,1.0,50,2,52
+2026-03,kiro,15,15,1.0,65,2,67
+2026-04,kiro,13,13,1.0,78,2,80
+2026-05,kiro,7,7,1.0,85,2,87
+2026-06,kiro,6,6,1.0,91,2,93
