@@ -5,7 +5,7 @@ drop_caffeine,363846,14262,349584
 drop_template_repositories,349584,1981,347603
 drop_rows_missing_either_commit_date,347603,1113,346490
 drop_rows_after_crawl_end,346490,0,346490
-keep_earliest_copy_exclude_cross_tool_timestamp_ties,346490,116,346374
-spec_rows_adopted_in_analysis_window,346374,22858,323516
-repository_tool_pairs_before_analysis_window,0,0,22591
-repository_tool_pairs_in_analysis_window,22591,910,21681
+keep_earliest_copy_across_tools,346490,84,346406
+spec_rows_adopted_in_analysis_window,346406,22859,323547
+repository_tool_pairs_before_analysis_window,0,0,22604
+repository_tool_pairs_in_analysis_window,22604,911,21693
