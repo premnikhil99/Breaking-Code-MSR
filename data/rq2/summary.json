@@ -1,0 +1,37 @@
+{
+  "input": "data/processed/repository_tool_pairs_all_dates.parquet",
+  "crawl_end": "2026-07-11",
+  "switch_gap_days": 30,
+  "censor_days": 90,
+  "all_pairs": 22604,
+  "all_repositories": 22393,
+  "multi_tool_repositories": 203,
+  "repositories_by_tool_count": {
+    "2": 196,
+    "3": 6,
+    "4": 1
+  },
+  "tool_pairs": 220,
+  "coexist": 108,
+  "non_overlapping": 112,
+  "short_gap": 77,
+  "switch_candidates_total": 35,
+  "switch_candidates_censored": 5,
+  "switch_candidates_uncensored": 30,
+  "switch_candidates_gap_ge_90d": 13,
+  "coexist_overlap_days_median": 0.0,
+  "coexist_overlap_bins": {
+    "0 d": 57,
+    "< 1 d": 8,
+    "1-29 d": 24,
+    "30+ d": 19
+  },
+  "coexist_same_adoption_timestamp": 35,
+  "pairs_with_reversed_interval": 0,
+  "all_pairs_active_within_censor_days_of_crawl_end": 11020,
+  "all_pairs_active_within_censor_days_share": 0.4875,
+  "python": "3.12.14",
+  "duckdb": "1.5.6",
+  "matplotlib": "3.11.2",
+  "generated_at": "2026-11-10T23:38:25+00:00"
+}

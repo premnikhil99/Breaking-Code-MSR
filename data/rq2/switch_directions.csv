@@ -1,0 +1,16 @@
+from_tool,to_tool,uncensored,censored,total
+speckit,openspec,15,1,16
+openspec,claude_code,1,2,3
+agent_os,openspec,2,0,2
+agent_os,speckit,2,0,2
+conductor,openspec,2,0,2
+agent_os,conductor,1,0,1
+claude_code,openspec,0,1,1
+conductor,speckit,1,0,1
+cursor,speckit,1,0,1
+openspec,conductor,1,0,1
+openspec,kitty_specs,1,0,1
+openspec,trae,0,1,1
+speckit,claude_code,1,0,1
+speckit,conductor,1,0,1
+trae,openspec,1,0,1
