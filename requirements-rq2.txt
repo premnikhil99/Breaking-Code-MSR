@@ -1,0 +1,4 @@
+# RQ2 analysis dependencies (tested versions in data/rq2/summary.json).
+-r requirements.txt
+matplotlib>=3.9,<4
+pytz>=2024.1
