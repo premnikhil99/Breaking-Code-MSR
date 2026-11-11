@@ -1,0 +1,13 @@
+{
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "duckdb": "2.0.0",
+  "matplotlib": "3.11.2",
+  "primary_all_dates": 22604,
+  "primary_window": 21693,
+  "kiro_source_commit": "da606c822ea8428d09d7e4321856c34672a4723a",
+  "kiro_source_repositories": 100,
+  "kiro_retained_repositories": 96,
+  "kiro_retained_files": 17365,
+  "kiro_window_pairs": 91,
+  "checks": "Pair uniqueness, primary window equality, all three prepared monthly summaries, monthly sum reconciliation, 100 Kiro source repositories and file/repository joins passed"
+}
