@@ -1,0 +1,16 @@
+marker,where_checked,agreement,flag_1_keyword_0,flag_0_keyword_1,flag_share
+has_ears,body,1.0,0,0,0.125
+has_gherkin,body,1.0,0,0,0.325
+has_user_story,headings,0.983,2,0,0.317
+has_requirements,headings,1.0,0,0,0.758
+has_acceptance_criteria,headings,0.95,0,6,0.208
+has_user_scenarios,headings,0.833,20,0,0.375
+has_non_goals,headings,1.0,0,0,0.05
+has_out_of_scope,headings,1.0,0,0,0.383
+has_overview,headings,0.95,0,6,0.283
+has_success_criteria,headings,0.983,0,2,0.3
+has_edge_cases,headings,1.0,0,0,0.192
+has_open_questions,headings,1.0,0,0,0.083
+has_dependencies,headings,1.0,0,0,0.117
+has_purpose,headings,1.0,0,0,0.1
+has_mandatory_marker,body,0.975,0,3,0.108

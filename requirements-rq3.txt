@@ -1,0 +1,6 @@
+# RQ3 analysis dependencies (tested versions in data/rq3/summary.json).
+-r requirements.txt
+pandas>=2.0,<3
+pyarrow>=14
+numpy>=1.24
+matplotlib>=3.9,<4

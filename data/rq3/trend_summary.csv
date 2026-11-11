@@ -1,0 +1,5 @@
+analysis,n_specs,n_months,slope_per_month,ci_lo,ci_hi,bootstrap_reps,first_month_mean,last_month_mean,fixed_set_from,fixed_set_pairs,fixed_set_slope,fixed_ci_lo,fixed_ci_hi,pairs_up,pairs_down,pairs_unclear
+main,315259,10,0.007481,0.005496,0.009366,1000,0.474873,0.554675,2025-12,10,0.002946,-0.000856,0.011884,3,5,7
+never_edited,267691,10,0.007499,0.005031,0.008684,1000,0.469313,0.554181,2025-12,3,0.00295,0.001354,0.004559,3,5,7
+14_markers_no_user_scenarios,315259,10,0.00805,0.005993,0.009954,1000,0.477606,0.567983,2025-12,10,0.002875,-0.001451,0.01128,3,6,6
+claude_code_without_commands_templates,314753,10,0.007315,0.004717,0.008672,1000,0.474873,0.54275,2025-12,6,0.005433,0.003404,0.007171,2,5,8

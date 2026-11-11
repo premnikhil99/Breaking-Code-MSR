@@ -1,0 +1,81 @@
+{
+  "source": "shyamagarwal13/specmine-official@da606c822ea8428d09d7e4321856c34672a4723a",
+  "manifest": [
+    {
+      "file": "kiro_files.parquet",
+      "url": "https://raw.githubusercontent.com/shyamagarwal13/specmine-official/da606c822ea8428d09d7e4321856c34672a4723a/data/kiro_files.parquet",
+      "sha256": "100acdc154bdd76a238c65c507dd1e189cdc92d8ffdbba7f989440c781b0f36f",
+      "bytes": 2372876
+    },
+    {
+      "file": "kiro_repos.parquet",
+      "url": "https://raw.githubusercontent.com/shyamagarwal13/specmine-official/da606c822ea8428d09d7e4321856c34672a4723a/data/kiro_repos.parquet",
+      "sha256": "c969703c01497c2ce5499dc900f939a2b6101fae56c43785c87c6343fb5a6997",
+      "bytes": 25639
+    },
+    {
+      "file": "kiro_file_commits.parquet",
+      "url": "https://raw.githubusercontent.com/shyamagarwal13/specmine-official/da606c822ea8428d09d7e4321856c34672a4723a/data/kiro_file_commits.parquet",
+      "sha256": "2dc7d352b42a904b665e8494a4048c5e2bd8c2bd46f04c9e929288836e30128f",
+      "bytes": 8199190
+    },
+    {
+      "file": "kiro_content_features.parquet",
+      "url": "https://raw.githubusercontent.com/shyamagarwal13/specmine-official/da606c822ea8428d09d7e4321856c34672a4723a/data/kiro_content_features.parquet",
+      "sha256": "f6aeee004b29f0fa1d0eb0ce3a7322bd89eaec1fb7255d564b6b47560e076cf0",
+      "bytes": 283952
+    }
+  ],
+  "kind_profiled": "requirements",
+  "sample_repositories": 100,
+  "kiro_files": 18585,
+  "files_with_commit_history": 17365,
+  "after_dropping_template_repos": 17365,
+  "dated_within_crawl": 17365,
+  "with_section_markers": 17365,
+  "new_files_in_window": 16449,
+  "repositories_in_window": 92,
+  "new_requirements_files": 5373,
+  "requirements_repositories": 92,
+  "min_files_per_month": 30,
+  "bootstrap": "repositories resampled, tool profiles fixed",
+  "bootstrap_reps": 1000,
+  "seed": 520,
+  "kiro_overall_profile": {
+    "has_ears": 0.7633,
+    "has_gherkin": 0.059,
+    "has_user_story": 0.5907,
+    "has_requirements": 0.8377,
+    "has_acceptance_criteria": 0.6871,
+    "has_user_scenarios": 0.0268,
+    "has_non_goals": 0.0162,
+    "has_out_of_scope": 0.0653,
+    "has_overview": 0.056,
+    "has_success_criteria": 0.0504,
+    "has_edge_cases": 0.0087,
+    "has_open_questions": 0.0034,
+    "has_dependencies": 0.0774,
+    "has_purpose": 0.0056,
+    "has_mandatory_marker": 0.0
+  },
+  "most_similar_tool": "openspec",
+  "most_similar_cosine": 0.6494,
+  "fixed_set_tools": [
+    "speckit",
+    "openspec",
+    "claude_code",
+    "kitty_specs",
+    "conductor"
+  ],
+  "fixed_set_slope": 0.009,
+  "fixed_set_ci": [
+    0.0032,
+    0.0126
+  ],
+  "tools_up": 1,
+  "tools_down": 0,
+  "tools_unclear": 5,
+  "python": "3.9.6",
+  "pandas": "2.3.3",
+  "numpy": "2.0.2"
+}
