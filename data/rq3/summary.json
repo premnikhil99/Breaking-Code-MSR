@@ -1,0 +1,51 @@
+{
+  "input": "data/processed/cleaned_spec_files_all_time.parquet",
+  "cleaned_spec_files": 346406,
+  "repository_tool_pairs": 22604,
+  "spec_files_with_markers": 346159,
+  "window": [
+    "2025-09",
+    "2026-06"
+  ],
+  "min_specs_per_tool_month": 30,
+  "min_months": 6,
+  "new_specs_eligible_tools": 315259,
+  "eligible_tools": [
+    "speckit",
+    "openspec",
+    "claude_code",
+    "agent_os",
+    "kitty_specs",
+    "conductor"
+  ],
+  "eligible_tools_match_plan": true,
+  "bootstrap_reps": 1000,
+  "seed": 520,
+  "main": {
+    "slope": 0.0075,
+    "ci": [
+      0.0055,
+      0.0094
+    ],
+    "first_month_mean": 0.4749,
+    "last_month_mean": 0.5547,
+    "fixed_set_pairs": 10,
+    "fixed_set_from": "2025-12",
+    "fixed_set_slope": 0.0029,
+    "fixed_set_ci": [
+      -0.0009,
+      0.0119
+    ],
+    "pairs_up": 3,
+    "pairs_down": 5,
+    "pairs_unclear": 7
+  },
+  "user_story_equals_user_scenarios_share": 0.9905,
+  "claude_code_new_specs": 1219,
+  "claude_code_command_agent_template_files": 506,
+  "convergence": false,
+  "python": "3.9.6",
+  "pandas": "2.3.3",
+  "numpy": "2.0.2",
+  "matplotlib": "3.9.4"
+}

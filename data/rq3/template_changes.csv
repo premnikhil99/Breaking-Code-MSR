@@ -1,0 +1,14 @@
+date,repo,file,commit,commit_message,section_change,in_window,affects_markers
+2025-08-22,github/spec-kit,templates/spec-template.md,28fdfaa,Initial checkin,"Initial template: User Scenarios & Testing (mandatory), Primary User Story, Acceptance Scenarios, Edge Cases, Requirements (mandatory), Review & Acceptance Checklist",no,baseline
+2025-10-04,github/spec-kit,templates/spec-template.md,5042c76,Template cleanup and reorganization,"Removed guideline/checklist sections (Execution Flow, Quick Guidelines, Review & Acceptance Checklist, Execution Status)",yes,none of the 15 directly
+2025-10-06,github/spec-kit,templates/spec-template.md,78638a9,Update templates,Added '## Success Criteria (mandatory)' with '### Measurable Outcomes',yes,has_success_criteria
+2025-10-07,github/spec-kit,templates/spec-template.md,0037a3f,Update template and docs,Replaced 'Primary User Story' / 'Acceptance Scenarios' with prioritized 'User Story 1..n (Priority: Pn)',yes,has_user_story (wording only)
+2025-10-14,github/spec-kit,templates/spec-template.md,36ff7e6,Update files,No heading change,yes,none
+2025-10-19,github/spec-kit,templates/spec-template.md,33a0796,feat(ci): add markdownlint-cli2,No heading change (formatting only),yes,none
+2026-03-23,github/spec-kit,templates/spec-template.md,dc7f09a,fix(templates): add missing Assumptions section,Added '## Assumptions',yes,none (no Assumptions marker)
+2026-05-12,github/spec-kit,templates/spec-template.md,756d632,fix: make template metadata line breaks markdownlint-safe,No heading change (formatting only),yes,none
+2025-09-16,Fission-AI/OpenSpec,src/core/templates/agents-template.ts,4bbb52d,feat: rename agent instructions file,"Spec format defined in agent instructions: ## ADDED/MODIFIED/REMOVED/RENAMED Requirements, ### Requirement:, #### Scenario: (WHEN/THEN)",yes,baseline
+2025-10-25,Fission-AI/OpenSpec,src/core/templates/agents-template.ts,92b4546,fix: use change-id as fallback title,Added proposal title line '# Change: ...' (proposal.md not spec.md),yes,none
+2025-12-28,Fission-AI/OpenSpec,schemas/spec-driven/templates/spec.md,ab47cc6,feat: restructure schemas as directories with templates,"Spec template moved to its own file; same structure (ADDED Requirements / Requirement / Scenario WHEN-THEN)",yes,none (format unchanged)
+2026-07-23,Fission-AI/OpenSpec,schemas/spec-driven/templates/spec.md,6a4f0d7,fix(archive): keep the delta spec's Purpose in a new main spec,Added '## Purpose' to spec template,no (after crawl end),has_purpose (outside window)
+2026-09-17,Fission-AI/OpenSpec,schemas/spec-driven/templates/spec.md,3312af4,fix(templates): open generated artifacts with a top-level heading,Added top-level '# Spec Delta' heading,no (after crawl end),none

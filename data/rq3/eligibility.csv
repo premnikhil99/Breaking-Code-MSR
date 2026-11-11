@@ -1,0 +1,17 @@
+spec_tool,specs_in_window,months_with_30plus,eligible
+speckit,51047,10,True
+openspec,253821,10,True
+agent_os,1015,7,True
+claude_code,1219,7,True
+conductor,7375,7,True
+kitty_specs,782,7,True
+moai,1027,5,False
+trae,1747,5,False
+dot_specs,1427,4,False
+specweave,963,4,False
+gsd,191,3,False
+codex,521,3,False
+opencode,1922,3,False
+zenflow,234,3,False
+kilocode,3,0,False
+cursor,69,0,False
