@@ -1,4 +1,35 @@
-# Breaking-Code-MSR: CS 520 data preparation
+# Breaking-Code-MSR
+
+Team Breaking Code (CS 520), MSR 2027 Mining Challenge (SpecMine): *How do the
+competing tool families grow, coexist, or displace one another, and do their
+document templates converge toward a shared structure?*
+
+## Experiments
+
+All experiments read the prepared files in `data/processed/` (see Data preparation below).
+
+| Part | Scripts | Results | Write-up |
+| --- | --- | --- | --- |
+| Data preparation | `scripts/prepare_specmine.py` | `data/processed/` | this README |
+| RQ1 adoption growth | `scripts/analyze_rq1.py` | `data/rq1/`, `docs/figures/rq1-*.png` | not yet in the repo |
+| RQ2 coexistence and switching | `scripts/analyze_rq2.py`, `scripts/rq2_kappa.py` | `data/rq2/`, `docs/figures/rq2-*.png` | `docs/rq2.md` |
+| RQ3 template convergence | `scripts/rq3_template_convergence.py`, `scripts/rq3_kiro_sample.py`, `scripts/rq3_heading_inspection.py` | `data/rq3/`, `docs/figures/rq3-*.png` | `docs/rq3.md` |
+
+Rerun everything from the repository root:
+
+```bash
+python -m pip install -r requirements.txt -r requirements-rq1.txt -r requirements-rq2.txt -r requirements-rq3.txt
+python scripts/prepare_specmine.py           # optional: rebuilds data/processed/ (network)
+python scripts/analyze_rq1.py                # downloads the pinned Kiro sample once (network)
+python scripts/analyze_rq2.py
+python scripts/rq3_template_convergence.py
+python scripts/rq3_kiro_sample.py            # downloads the pinned Kiro sample once (network)
+python scripts/rq3_heading_inspection.py     # needs the Zenodo specmine.zip at the repository root
+```
+
+`scripts/rq2_kappa.py` runs once both raters have filled `data/rq2/switch_candidates_labeling.csv`.
+
+## Data preparation
 
 This repository contains the reproducible preprocessing pipeline for the CS 520
 midterm report. It queries the **full SpecMine v1.0 Parquet mirror** with DuckDB;

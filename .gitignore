@@ -14,3 +14,7 @@ __pycache__/
 
 # Pinned Kiro source cache; analyze_rq1.py downloads it when absent
 /data/rq1/kiro-source/
+
+# Full Zenodo release and raw SpecMine tables (several GB); keep local only
+/specmine.zip
+/data/*.parquet
