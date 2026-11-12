@@ -1,0 +1,18 @@
+{
+  "labeled_by_both": 30,
+  "uncensored_candidates": 30,
+  "percent_agreement": 0.8,
+  "expected_agreement": 0.4689,
+  "cohen_kappa": 0.6234,
+  "confusion": {
+    "switch|switch": 17,
+    "switch|not_switch": 0,
+    "switch|unclear": 3,
+    "not_switch|switch": 1,
+    "not_switch|not_switch": 5,
+    "not_switch|unclear": 0,
+    "unclear|switch": 0,
+    "unclear|not_switch": 2,
+    "unclear|unclear": 2
+  }
+}
