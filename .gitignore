@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 
 # Local RQ1 research notes and presentation drafts
-/docs/rq1-*.md
+# /docs/rq1-*.md
 /scripts/plot_rq1_slides.py
 /docs/figures/rq1-slides/
 
