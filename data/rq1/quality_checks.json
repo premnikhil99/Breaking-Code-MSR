@@ -1,5 +1,7 @@
 {
   "reversed_file_intervals": 13,
   "changed_month_tool_cells": 1,
-  "kiro_unknown_template_flags": 3
+  "kiro_unknown_template_flags": 3,
+  "claude_code_all_date_files": 1323,
+  "claude_code_files_excluded": 563
 }

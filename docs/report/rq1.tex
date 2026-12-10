@@ -1,0 +1,59 @@
+% Hetansh Shah, RQ1. Place the blocks in the corresponding report sections.
+% Include graphicx and make docs/figures available as figures/ in the report.
+% Tables: data/rq1/monthly_primary.csv, monthly_claude_code_cleaned.csv,
+% speckit_success_criteria.csv and data/rq3/monthly_profiles.csv.
+\subsection{RQ1 methodology}
+\label{sec:method-rq1}
+We count a repository once per tool at its earliest retained spec-file commit.
+We first construct the 22,604 repository--tool pairs across all dates and then
+select pairs first observed between September 2025 and June 2026 inclusive.
+Monthly share divides a tool's new pairs by all new pairs that month.
+Cumulative window counts start in September. We use all 16 eligible tools
+and analyze the curated Kiro sample separately.
+
+\subsection{RQ1 results}
+\label{sec:results-rq1}
+Across the ten months, we observed 21,693 new repository--tool pairs in 21,495
+repositories. Monthly adoption rose from 665 pairs in September to a peak of
+3,349 in May, then fell to 3,125 in June. OpenSpec first overtook Spec Kit in
+March (1,260 versus 1,179 new pairs) and led through June. Spec Kit retained
+the larger cumulative window total (10,271 versus 8,406).
+Figure~\ref{fig:rq1-growth} shows how monthly leadership can change while the
+earlier leader remains ahead in cumulative adoption.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/rq1-cumulative-and-share.png}
+  \caption{Cumulative adoption and monthly shares of Spec Kit and OpenSpec.
+  Dashed lines include pre-September adoptions. Shares use all eligible tools.}
+  \label{fig:rq1-growth}
+\end{figure}
+
+\paragraph{Sensitivity to file attribution.}
+Excluding 563 of 1,323 all-date Claude Code files under command, agent, or
+template paths and rebuilding pairs reduced Claude Code's window count from
+749 to 285 and the full window total from 21,693 to 21,229. Every other tool
+retained its monthly counts. OpenSpec's March share rose from 42.96\% to
+43.77\% and Spec Kit's from 40.20\% to 40.95\% because the denominator fell.
+Separately, including Caffeine raised the window total to 35,442 and shifted
+the aggregate peak to March. Excluding ambiguous cross-tool ties removed
+12 window pairs. Both comparisons retained the March OpenSpec crossover.
+
+\paragraph{Use of the Spec Kit template.}
+The RQ3 template history dates the mandatory Success Criteria section to
+October 6, 2025 and records its presence through June. The share of new Spec
+Kit files carrying that marker rose from 5.7\% in September to 88.6\% in
+November. It peaked at 89.6\% in February and fell to 60.6\% in June.
+Two repositories supplied 1,429 of June's 8,531 files and none of those
+1,429 had the marker. Giving each contributing repository equal weight yields
+91.5\% in February and 79.4\% in June. High-volume repositories therefore
+amplify the file-level decline. The RQ3 heading check found eight custom
+documents among 20 inspected Spec Kit files. It establishes that projects use
+custom formats, although the cause of individual omissions remains unknown.
+
+\paragraph{Coverage and interpretation.}
+In the separate Kiro sample, 96 of 100 repositories had dated histories and
+91 first showed Kiro during the window. Selection prevents extrapolation to
+all Kiro users. Across the main corpus, first captured commits can reflect
+copied or imported files. Our adoption measure describes visible artifacts
+and provides no direct measure of installations, continued use, or switching.
