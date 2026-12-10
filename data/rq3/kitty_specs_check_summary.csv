@@ -1,0 +1,5 @@
+period,folder,n_specs,repositories,largest_repo_share,top3_repo_share,has_user_story,has_mandatory_marker,has_edge_cases,has_user_scenarios,has_requirements,has_success_criteria,cosine_with_speckit
+2025-11 to 2026-02,all,236,24,0.3814,0.6441,0.9153,0.6186,0.8644,0.9619,0.9746,0.9703,0.9861
+2026-04 to 2026-06,all,391,30,0.4348,0.7161,0.1381,0.0844,0.4092,0.7596,0.9003,0.8133,0.8428
+2026-04 to 2026-06,mission_id,274,18,0.5365,0.792,0.0876,0.0365,0.4599,0.8248,0.9708,0.8613,0.8164
+2026-04 to 2026-06,numbered,117,18,0.2991,0.6667,0.2564,0.1966,0.2906,0.6068,0.735,0.7009,0.8943

@@ -75,6 +75,16 @@
   "tools_up": 1,
   "tools_down": 0,
   "tools_unclear": 5,
+  "largest_repos_check": {
+    "variants": 14,
+    "fixed_set_up": 14,
+    "fixed_set_slope_range": [
+      0.0075,
+      0.01
+    ],
+    "max_tools_up": 2,
+    "any_tool_down": false
+  },
   "python": "3.9.6",
   "pandas": "2.3.3",
   "numpy": "2.0.2"

@@ -1,0 +1,15 @@
+variant,repos_dropped,files_left,min_files_per_month,fixed_set_tools,fixed_set_slope,fixed_ci_lo,fixed_ci_hi,fixed_direction,tools_up,tools_down,tools_unclear,tools_up_names
+drop largest 1,xiaojilele-glitch/WhyBuddy,5065,83,5,0.0097,0.0036,0.0135,up,1,0,5,claude_code
+drop largest 3,xiaojilele-glitch/WhyBuddy; MrViincciLeRoy/tendersa; kunihiro1200/property-search-app,4557,83,5,0.01,0.0047,0.0139,up,1,0,5,claude_code
+drop largest 5,xiaojilele-glitch/WhyBuddy; MrViincciLeRoy/tendersa; kunihiro1200/property-search-app; docktermj/senzing-bootcamp-kiro-powers; jbearak/sight,4191,83,5,0.0093,0.0038,0.0136,up,1,0,5,claude_code
+drop largest 10,xiaojilele-glitch/WhyBuddy; MrViincciLeRoy/tendersa; kunihiro1200/property-search-app; docktermj/senzing-bootcamp-kiro-powers; jbearak/sight; joefeser/tracemap; 3fn/DesignerPunk; ekicyou/pasta; scalorn/OuterEmpires2EmpireTracker; emil-guirguis/MeterItPro,3509,83,5,0.009,0.0014,0.0145,up,1,0,5,claude_code
+leave out #1,xiaojilele-glitch/WhyBuddy,5065,83,5,0.0097,0.0036,0.0135,up,1,0,5,claude_code
+leave out #2,MrViincciLeRoy/tendersa,5070,83,5,0.009,0.0037,0.0127,up,1,0,5,claude_code
+leave out #3,kunihiro1200/property-search-app,5168,83,5,0.0091,0.0031,0.0131,up,1,0,5,claude_code
+leave out #4,docktermj/senzing-bootcamp-kiro-powers,5182,83,5,0.0089,0.0032,0.0131,up,2,0,4,openspec; claude_code
+leave out #5,jbearak/sight,5198,83,5,0.0084,0.0028,0.0125,up,1,0,5,claude_code
+leave out #6,joefeser/tracemap,5206,83,5,0.0075,0.0024,0.012,up,1,0,5,claude_code
+leave out #7,3fn/DesignerPunk,5218,83,5,0.0091,0.0033,0.0129,up,1,0,5,claude_code
+leave out #8,ekicyou/pasta,5240,83,5,0.0091,0.0035,0.0131,up,1,0,5,claude_code
+leave out #9,scalorn/OuterEmpires2EmpireTracker,5258,83,5,0.0097,0.0034,0.0134,up,1,0,5,claude_code
+leave out #10,emil-guirguis/MeterItPro,5261,83,5,0.0088,0.0033,0.0128,up,1,0,5,claude_code

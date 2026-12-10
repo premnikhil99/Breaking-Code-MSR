@@ -24,6 +24,9 @@ Rules
   - 95% CI: 1,000 bootstrap replicates that resample Kiro *repositories* (the
     sample has only ~100 repositories and files in one repository are similar).
     Tool profiles are kept fixed: they rest on ~315,000 specs.
+  - Sensitivity: the same analysis without the 1, 3, 5 and 10 largest
+    repositories, and leaving each of the 10 largest out in turn
+    (data/rq3/kiro_sensitivity_largest_repos.csv).
 
 Run from the repository root: python scripts/rq3_kiro_sample.py
 """
@@ -107,10 +110,6 @@ def main():
     req = kw[kw.kind == KIND]
     counts[f"new_{KIND}_files"] = len(req)
     counts[f"{KIND}_repositories"] = int(req.repo_name.nunique())
-    g = req.groupby("month")
-    prof = pd.DataFrame({"n_files": g.size(), "repositories": g.repo_name.nunique(),
-                         **{m: g[m].mean() for m in MARKERS}}).reindex(months)
-    prof.round(4).rename_axis("month").to_csv(OUT / "kiro_monthly_profiles.csv")
 
     # broad-census tool profiles, exactly as in the main analysis
     sf, _ = load_specs()
@@ -120,6 +119,11 @@ def main():
     groups = tool_month_groups(tspecs)
     tshare = {key: (cnt @ pat) / n for key, (pat, cnt, n) in groups.items()}
     tn = {key: n for key, (_, _, n) in groups.items()}
+    t_all = tspecs.groupby("spec_tool")[MARKERS].mean()
+    x = np.arange(len(months), dtype=float)
+    # composition check, as in the main analysis: only 3 tools qualify before
+    # Dec 2025, so also average over the tools observed in every month from FIXED_START
+    fixed_idx = np.array([m >= FIXED_START for m in months])
 
     def cos_matrix(kshare, kn):
         """cosine[tool, month]; NaN where Kiro or the tool has < MIN_SPECS files."""
@@ -132,43 +136,6 @@ def main():
                     c[i, j] = cosine(kshare[j], tshare[(t, m)])
         return c
 
-    x = np.arange(len(months), dtype=float)
-    kn_obs = prof.n_files.fillna(0).to_numpy()
-    obs = cos_matrix(prof[MARKERS].fillna(0).to_numpy(), kn_obs)
-    obs_mean = np.nanmean(obs, axis=0)
-
-    # repository bootstrap: per-repo monthly counts and marker sums
-    rep = sorted(req.repo_name.unique())
-    ri = {r: i for i, r in enumerate(rep)}
-    mi = {m: j for j, m in enumerate(months)}
-    n_rm = np.zeros((len(rep), len(months)))
-    s_rm = np.zeros((len(rep), len(months), len(MARKERS)))
-    for (r, m), gg in req.groupby(["repo_name", "month"]):
-        n_rm[ri[r], mi[m]] = len(gg)
-        s_rm[ri[r], mi[m]] = gg[MARKERS].sum().to_numpy()
-    boot_c, boot_mean = [], []
-    for _ in range(B):
-        w = rng.multinomial(len(rep), np.full(len(rep), 1 / len(rep))).astype(float)
-        n_m = w @ n_rm
-        s_m = np.tensordot(w, s_rm, axes=1)
-        share = np.divide(s_m, n_m[:, None], out=np.zeros_like(s_m), where=n_m[:, None] > 0)
-        c = cos_matrix(share, n_m)
-        boot_c.append(c)
-        boot_mean.append(np.nanmean(c, axis=0) if np.isfinite(c).any() else np.full(len(months), np.nan))
-    boot_c, boot_mean = np.array(boot_c), np.array(boot_mean)
-
-    rows = []
-    for i, t in enumerate(tools):
-        for j, m in enumerate(months):
-            rows.append(dict(month=str(m), tool=t, kiro_files=int(kn_obs[j]), cosine=obs[i, j],
-                             ci_lo=np.nanpercentile(boot_c[:, i, j], 2.5), ci_hi=np.nanpercentile(boot_c[:, i, j], 97.5)))
-    sim = pd.DataFrame(rows)
-    sim.round(4).to_csv(OUT / "kiro_similarity.csv", index=False)
-
-    # overall (whole-window) profiles
-    k_all = req[MARKERS].mean().to_numpy()
-    t_all = tspecs.groupby("spec_tool")[MARKERS].mean()
-
     def trend_row(label, series, boots, overall):
         s = slope(x, series)
         bs = np.array([slope(x, b) for b in boots])
@@ -178,27 +145,93 @@ def main():
                     slope_per_month=s, ci_lo=lo, ci_hi=hi,
                     direction="up" if lo > 0 else ("down" if hi < 0 else "unclear"))
 
-    # composition check, as in the main analysis: only 3 tools qualify before
-    # Dec 2025, so also average over the tools observed in every month from FIXED_START
-    fixed_idx = np.array([m >= FIXED_START for m in months])
-    fixed_tools = [t for i, t in enumerate(tools) if np.isfinite(obs[i, fixed_idx]).all()]
-    fi = [tools.index(t) for t in fixed_tools]
+    def analyse_kiro(req, rng):
+        """Monthly Kiro profile, cosine with each tool, repository bootstrap and trends.
+        Run on all sample files, then again without the largest repositories."""
+        g = req.groupby("month")
+        prof = pd.DataFrame({"n_files": g.size(), "repositories": g.repo_name.nunique(),
+                             **{m: g[m].mean() for m in MARKERS}}).reindex(months)
+        kn_obs = prof.n_files.fillna(0).to_numpy()
+        obs = cos_matrix(prof[MARKERS].fillna(0).to_numpy(), kn_obs)
+        obs_mean = np.nanmean(obs, axis=0)
 
-    def fixed_series(c):
-        out = np.full(len(months), np.nan)
-        out[fixed_idx] = np.nanmean(c[fi][:, fixed_idx], axis=0)
-        return out
+        # repository bootstrap: per-repo monthly counts and marker sums
+        rep = sorted(req.repo_name.unique())
+        ri = {r: i for i, r in enumerate(rep)}
+        mi = {m: j for j, m in enumerate(months)}
+        n_rm = np.zeros((len(rep), len(months)))
+        s_rm = np.zeros((len(rep), len(months), len(MARKERS)))
+        for (r, m), gg in req.groupby(["repo_name", "month"]):
+            n_rm[ri[r], mi[m]] = len(gg)
+            s_rm[ri[r], mi[m]] = gg[MARKERS].sum().to_numpy()
+        boot_c, boot_mean = [], []
+        for _ in range(B):
+            w = rng.multinomial(len(rep), np.full(len(rep), 1 / len(rep))).astype(float)
+            n_m = w @ n_rm
+            s_m = np.tensordot(w, s_rm, axes=1)
+            share = np.divide(s_m, n_m[:, None], out=np.zeros_like(s_m), where=n_m[:, None] > 0)
+            c = cos_matrix(share, n_m)
+            boot_c.append(c)
+            boot_mean.append(np.nanmean(c, axis=0) if np.isfinite(c).any() else np.full(len(months), np.nan))
+        boot_c, boot_mean = np.array(boot_c), np.array(boot_mean)
 
-    overall = {t: cosine(k_all, t_all.loc[t].to_numpy()) for t in tools}
-    trend = [trend_row("mean of tools present", obs_mean, boot_mean, float(np.mean(list(overall.values())))),
-             trend_row(f"fixed set: {len(fixed_tools)} tools from {FIXED_START}", fixed_series(obs),
-                       [fixed_series(c) for c in boot_c], float(np.mean([overall[t] for t in fixed_tools])))]
-    trend += [trend_row(t, obs[i], boot_c[:, i, :], overall[t]) for i, t in enumerate(tools)]
-    trend = pd.DataFrame(trend)
+        # overall (whole-window) profiles
+        k_all = req[MARKERS].mean().to_numpy()
+        fixed_tools = [t for i, t in enumerate(tools) if np.isfinite(obs[i, fixed_idx]).all()]
+        fi = [tools.index(t) for t in fixed_tools]
+
+        def fixed_series(c):
+            out = np.full(len(months), np.nan)
+            out[fixed_idx] = np.nanmean(c[fi][:, fixed_idx], axis=0)
+            return out
+
+        overall = {t: cosine(k_all, t_all.loc[t].to_numpy()) for t in tools}
+        trend = [trend_row("mean of tools present", obs_mean, boot_mean, float(np.mean(list(overall.values())))),
+                 trend_row(f"fixed set: {len(fixed_tools)} tools from {FIXED_START}", fixed_series(obs),
+                           [fixed_series(c) for c in boot_c], float(np.mean([overall[t] for t in fixed_tools])))]
+        trend += [trend_row(t, obs[i], boot_c[:, i, :], overall[t]) for i, t in enumerate(tools)]
+        return dict(prof=prof, kn_obs=kn_obs, obs=obs, boot_c=boot_c, k_all=k_all,
+                    fixed_tools=fixed_tools, trend=pd.DataFrame(trend))
+
+    res = analyse_kiro(req, rng)
+    prof, kn_obs, obs, boot_c = res["prof"], res["kn_obs"], res["obs"], res["boot_c"]
+    k_all, fixed_tools, trend = res["k_all"], res["fixed_tools"], res["trend"]
+    prof.round(4).rename_axis("month").to_csv(OUT / "kiro_monthly_profiles.csv")
+
+    rows = []
+    for i, t in enumerate(tools):
+        for j, m in enumerate(months):
+            rows.append(dict(month=str(m), tool=t, kiro_files=int(kn_obs[j]), cosine=obs[i, j],
+                             ci_lo=np.nanpercentile(boot_c[:, i, j], 2.5), ci_hi=np.nanpercentile(boot_c[:, i, j], 97.5)))
+    sim = pd.DataFrame(rows)
+    sim.round(4).to_csv(OUT / "kiro_similarity.csv", index=False)
     trend.round(4).to_csv(OUT / "kiro_trend.csv", index=False)
     print(json.dumps(counts, indent=2))
     print(prof[["n_files", "repositories"]].T.to_string())
     print(trend.round(4).to_string(index=False))
+
+    # sensitivity: a few repositories dominate some months (the 5 largest write 46% of
+    # Jan 2026), so rerun without the largest repositories and leaving each of the 10
+    # largest out in turn. Each variant uses its own generator with the same seed.
+    size = req.repo_name.value_counts()
+    size = size.sort_index().sort_values(ascending=False, kind="stable")   # ties: by name
+    variants = [(f"drop largest {n}", list(size.index[:n])) for n in (1, 3, 5, 10)]
+    variants += [(f"leave out #{i + 1}", [r]) for i, r in enumerate(size.index[:10])]
+    sens = []
+    for label, drop in variants:
+        sub = req[~req.repo_name.isin(drop)]
+        r = analyse_kiro(sub, np.random.default_rng(SEED))
+        t, per_tool = r["trend"], r["trend"].iloc[2:]
+        sens.append(dict(variant=label, repos_dropped="; ".join(drop), files_left=len(sub),
+                         min_files_per_month=int(r["kn_obs"].min()), fixed_set_tools=len(r["fixed_tools"]),
+                         fixed_set_slope=t.slope_per_month[1], fixed_ci_lo=t.ci_lo[1], fixed_ci_hi=t.ci_hi[1],
+                         fixed_direction=t.direction[1], tools_up=int((per_tool.direction == "up").sum()),
+                         tools_down=int((per_tool.direction == "down").sum()),
+                         tools_unclear=int((per_tool.direction == "unclear").sum()),
+                         tools_up_names="; ".join(per_tool.compared_with[per_tool.direction == "up"])))
+    sens = pd.DataFrame(sens)
+    sens.round(4).to_csv(OUT / "kiro_sensitivity_largest_repos.csv", index=False)
+    print(sens.drop(columns="repos_dropped").round(4).to_string(index=False))
 
     top = trend.iloc[2:].sort_values("overall_cosine", ascending=False)
     fx = trend.iloc[1]
@@ -213,6 +246,11 @@ def main():
         tools_up=int((trend.iloc[2:].direction == "up").sum()),
         tools_down=int((trend.iloc[2:].direction == "down").sum()),
         tools_unclear=int((trend.iloc[2:].direction == "unclear").sum()),
+        largest_repos_check=dict(
+            variants=len(sens), fixed_set_up=int((sens.fixed_direction == "up").sum()),
+            fixed_set_slope_range=[round(float(sens.fixed_set_slope.min()), 4),
+                                   round(float(sens.fixed_set_slope.max()), 4)],
+            max_tools_up=int(sens.tools_up.max()), any_tool_down=bool((sens.tools_down > 0).any())),
         python=sys.version.split()[0], pandas=pd.__version__, numpy=np.__version__,
     )
     (OUT / "kiro_summary.json").write_text(json.dumps(summary, indent=2) + "\n")

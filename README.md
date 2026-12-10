@@ -13,7 +13,7 @@ All experiments read the prepared files in `data/processed/` (see Data preparati
 | Data preparation | `scripts/prepare_specmine.py` | `data/processed/` | this README |
 | RQ1 adoption growth | `scripts/analyze_rq1.py` | `data/rq1/`, `docs/figures/rq1-*.png` | `docs/rq1-results.md` (plus `docs/rq1-synthesis.md`) |
 | RQ2 coexistence and switching | `scripts/analyze_rq2.py`, `scripts/rq2_kappa.py` | `data/rq2/`, `docs/figures/rq2-*.png` | `docs/rq2.md` |
-| RQ3 template convergence | `scripts/rq3_template_convergence.py`, `scripts/rq3_kiro_sample.py`, `scripts/rq3_heading_inspection.py` | `data/rq3/`, `docs/figures/rq3-*.png` | `docs/rq3.md` |
+| RQ3 template convergence | `scripts/rq3_template_convergence.py`, `scripts/rq3_kiro_sample.py`, `scripts/rq3_kitty_specs_check.py`, `scripts/rq3_heading_inspection.py` | `data/rq3/`, `docs/figures/rq3-*.png` | `docs/rq3.md` |
 
 Rerun everything from the repository root:
 
@@ -24,6 +24,7 @@ python scripts/analyze_rq1.py                # downloads the pinned Kiro sample 
 python scripts/analyze_rq2.py
 python scripts/rq3_template_convergence.py
 python scripts/rq3_kiro_sample.py            # downloads the pinned Kiro sample once (network)
+python scripts/rq3_kitty_specs_check.py
 python scripts/rq3_heading_inspection.py     # needs the Zenodo specmine.zip at the repository root
 ```
 

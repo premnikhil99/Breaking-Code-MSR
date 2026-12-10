@@ -8,7 +8,8 @@ become more similar over time. Owner: Prem Nikhil Balla (Person 4).
 ```bash
 python -m pip install -r requirements-rq3.txt
 python scripts/rq3_template_convergence.py   # ~1 min (4 x 1,000 bootstrap replicates)
-python scripts/rq3_kiro_sample.py            # ~10 s; downloads the pinned Kiro sample once
+python scripts/rq3_kiro_sample.py            # ~30 s; downloads the pinned Kiro sample once
+python scripts/rq3_kitty_specs_check.py      # ~10 s; why Kitty Specs moves away from Spec Kit
 python scripts/rq3_heading_inspection.py     # ~1 min; needs specmine.zip (see below)
 ```
 
@@ -38,7 +39,7 @@ All scripts are deterministic (seed 520).
 | Composition check | Mean over a **fixed set of 10 pairs** (5 tools) observed in every month from Dec 2025 |
 | Convergence rule | Only if the CI is above zero **and** the per-pair trends agree |
 | Sensitivity | Never-edited specs (`file_total_commits = 1`, plan failure mode 4); 14 markers without `has_user_scenarios`; Claude Code without slash-command, agent and template files (found in the heading check) |
-| Kiro | Same comparison on the Kiro sample, sample-only and never pooled (see below) |
+| Kiro | Same comparison on the Kiro sample, sample-only and never pooled; rerun without the largest repositories (see below) |
 
 ## Results
 
@@ -94,8 +95,45 @@ So no analysis meets the plan's rule (CI above zero *and* per-pair trends agree)
   (cosine 0.31–0.43) with no trend (−0.0006, CI [−0.0012, +0.0001]).
 
 The most visible movement is **Kitty Specs drifting away from Spec Kit** (cosine 0.97–0.99 until
-Mar 2026, then 0.83 from Apr 2026) and towards OpenSpec (0.32 → 0.43). That looks like a change in
-the Kitty Specs tool itself rather than field-wide convergence.
+Mar 2026, then 0.83 from Apr 2026) and towards OpenSpec (0.32 → 0.43). It comes from a change in how
+Spec Kitty writes specs (next section). Two of the three pairs that move closer and two of the five
+that move apart involve Kitty Specs; without it, only Spec Kit–Conductor (+0.0030) moves closer.
+
+### Kitty Specs drift (`data/rq3/kitty_specs_check*.csv`)
+
+Kitty Specs is the Spec Kitty tool, which is derived from Spec Kit (its CLI is still called
+`specify_cli`) and used Spec Kit's spec layout. The markers that move are the ones it shares with
+Spec Kit:
+
+| New Kitty Specs specs | Nov 2025 – Feb 2026 | Apr – Jun 2026 |
+| --- | --- | --- |
+| Specs (repositories) | 236 (24) | 391 (30) |
+| User story headings | 92% | 14% |
+| "(mandatory)" labels | 62% | 8% |
+| Edge cases | 86% | 41% |
+| User scenarios / requirements / success criteria | 96% / 97% / 97% | 76% / 90% / 81% |
+| Cosine with Spec Kit (same months) | 0.99 | 0.84 |
+
+Spec Kitty's template file (`spec-template.md`) kept all of these sections during the window
+(`template_changes.csv`). What changed is the prompt that tells the AI agent how to write the spec.
+Up to v2.1.3 (2026-03-27) the `specify` prompt says to write the spec "using the template structure"
+of `spec-template.md`. From **v3.0.0 (2026-03-30)** it says "Do NOT try to read a template file. The
+spec structure is defined in this prompt", and that prompt does not mention User Story headings.
+The change shows up in April, right after the release, and in many repositories:
+- the 274 Apr–Jun specs in the new mission-ID folders (`kitty-specs/<slug>-01KS8J32/`, 18
+  repositories of 12 owners) have user stories in 9%;
+- specs in the older numbered folders (`kitty-specs/055-<slug>/`) also drop, from 92% to 26%;
+- one developer (`kentonium3`) goes from 98% user stories (102 specs before April) to 0% (75 after).
+
+Caveats: Kitty Specs is small and concentrated. Spec Kitty's own repository (`Priivacy-ai/spec-kitty`)
+writes 170 of the 391 Apr–Jun specs (43%), and the 3 largest repositories write 72%. The March dip
+(user stories 50%) comes before the release, from one developer's three repositories (`KooshaPari`,
+73 of 155 March specs) with their own structure. So the prompt change is the most likely
+explanation, not a proven one.
+
+For RQ3 this is a vendor effect inside one tool: Kitty Specs moves away from Spec Kit and, as a side
+effect, closer to tools that do not use user stories (OpenSpec, Conductor). It is not tools moving
+towards each other, so it does not count as convergence.
 
 ### Kiro sample (`docs/figures/rq3-kiro-sample.png`, `data/rq3/kiro_trend.csv`)
 
@@ -114,9 +152,14 @@ because files in one repository are alike; tool profiles are kept fixed.
   the other 5 are unclear and none is down. The mean over all tools present, which mixes 3 and
   6 tools, shows no trend (+0.0027, CI [−0.0034, +0.0065]).
 - Kiro's monthly profile jumps around (e.g. Gherkin 0.04 → 0.17 in Jun 2026) because a few
-  repositories dominate each month (Sep 2025 has only 4). So this is at most a weak sign that Kiro
-  moves towards the others; by our rule (per-tool trends must agree) it is not convergence, and it
-  does not change the main answer.
+  repositories dominate some months (Sep 2025 has only 4; the 5 largest write 46% of Jan 2026).
+- **Without the largest repositories** (`kiro_sensitivity_largest_repos.csv`): dropping the 1, 3, 5
+  or 10 largest repositories, or leaving each of the 10 largest out in turn, the fixed-set rise holds
+  in all 14 runs (+0.0075 to +0.0100/month, CI above zero in every run). The per-tool picture stays
+  the same: Claude Code up (plus OpenSpec in one run), none down.
+- So the rise is not caused by a few large repositories, but it rests on one tool (Claude Code,
+  whose label is noisy, see the heading check). By our rule (per-tool trends must agree) it is not
+  convergence, and it does not change the main answer.
 
 ## Official template changes (`data/rq3/template_changes.csv`)
 
@@ -132,10 +175,15 @@ that touch section structure:
 agent instructions into its own template file (`schemas/spec-driven/templates/spec.md`) without
 changing structure. "Purpose" was added on 2026-07-23, after the crawl ended.
 
+**Spec Kitty** (`spec-kitty/spec-kitty`, software-dev `spec-template.md` and the `specify` prompt).
+The template uses Spec Kit's layout throughout the window; it adds sections without markers
+(2026-02-26: Non-Functional Requirements, Constraints) and, on 2026-04-21, Domain Language and
+Assumptions & Open Questions (`has_open_questions`). The change that matters is v3.0.0 (2026-03-30):
+the `specify` prompt stops pointing the agent to the template file (see "Kitty Specs drift" above).
+
 **Vendor effect** (`docs/figures/rq3-speckit-template-check.png`): Spec Kit's success-criteria share
 goes 5.7% → 62.5% → 88.6% (Sep → Oct → Nov 2025), so users pick up template changes within about a
-month. The share later falls to 60.6% by Jun 2026 (still to be explained: customised templates,
-older versions, or other kits). Template changes can therefore move a tool's profile on their own,
+month. The share later falls to 60.6% by Jun 2026 (see the RQ1 write-up). Template changes can therefore move a tool's profile on their own,
 which is why they are marked on the trend plot. None of them produced a jump in the cross-tool
 mean: the Dec 2025 jump is explained by tools entering the average.
 
@@ -192,7 +240,10 @@ are the result (checked 2026-11-10).
   (`has_user_story`, `has_user_scenarios`) are near duplicates.
 - Profiles are weighted by the number of specs: OpenSpec has very large monthly counts (up to 65,611),
   but each tool counts once in the pairwise mean.
-- Template changes are known only for Spec Kit and OpenSpec, not for the other four tools.
+- Template changes are known only for Spec Kit, OpenSpec and Spec Kitty, not for Claude Code,
+  Agent OS and Conductor. A tool's format can also change through its agent prompt, not only its
+  template file (Spec Kitty 3.0).
+- Kitty Specs is small and concentrated (3 repositories write 72% of its Apr–Jun 2026 specs).
 - Kiro: 100 curated repositories, few per month, one file type (`requirements.md`); sample-only.
 - Tool labels come from file paths: 42% of `claude_code` files are not specs, and 8 of 20 sampled
   `speckit` specs use their own structure inside Spec Kit's folder layout.
@@ -211,13 +262,15 @@ are the result (checked 2026-11-10).
 | `mean_similarity*.csv` | Monthly mean similarity + bootstrap bands (main, never-edited, 14 markers, Claude Code cleaned) |
 | `trend_summary.csv` | **Slopes and 95% bootstrap CIs** (all tools and fixed set) for each analysis |
 | `pair_trends.csv` | Per-pair slopes, CIs and direction |
-| `template_changes.csv` | **Official Spec Kit / OpenSpec template changes** from Git history (hand-curated) |
+| `template_changes.csv` | **Official Spec Kit / OpenSpec / Spec Kitty template changes** from Git history (hand-curated) |
+| `kitty_specs_check.csv`, `kitty_specs_check_summary.csv` | Kitty Specs by month and folder format: moved markers, repository concentration, cosine with Spec Kit |
 | `heading_sample.csv` | The 120 specs sampled for the heading check |
 | `heading_inspection.md/.csv` | **Headings of the 20 raw specs per tool** + marker flags |
 | `heading_agreement*.csv` | Marker vs. heading keyword agreement |
 | `kiro_summary.json` | Kiro sample counts, source hashes, main results |
 | `kiro_files_per_kind_month.csv`, `kiro_monthly_profiles.csv` | Kiro files and profiles per month |
 | `kiro_similarity.csv`, `kiro_trend.csv` | Kiro vs. each tool: monthly cosine, trends and CIs |
+| `kiro_sensitivity_largest_repos.csv` | Kiro trends without the largest repositories (14 runs) |
 
 `docs/figures/`: `rq3-mean-similarity.png` (trend plot), `rq3-pairwise-similarity.png`,
 `rq3-profile-heatmap.png`, `rq3-speckit-template-check.png`, `rq3-kiro-sample.png`.
@@ -226,13 +279,14 @@ are the result (checked 2026-11-10).
 
 1. Use the fixed-set and per-pair results as the main RQ3 evidence; report the all-tools slope only
    with the composition caveat.
-2. Look up the Spec Kitty template history (Kitty Specs drift in Apr 2026) and the reason for the
-   2026 drop in Spec Kit's success-criteria share.
-3. Optionally report each pair's slope before and after the Spec Kit Oct 2025 changes.
-4. Kiro: check whether the rise against the fixed set survives dropping the largest repositories.
-5. Agree as a team how to treat `claude_code` files under `.claude/commands/`, `.claude/agents/` and
-   `templates/` (42% of them are not specs); the same files enter the RQ1 adoption counts and the
-   RQ2 tool combinations.
+2. Done: Spec Kitty template and prompt history ("Kitty Specs drift" above). The 2026 drop in
+   Spec Kit's success-criteria share is explained in the RQ1 write-up (team decision 2026-12-09),
+   using the template-check evidence here.
+3. Optional: each pair's slope before and after the Spec Kit Oct 2025 changes.
+4. Done: the Kiro rise survives dropping the largest repositories (above).
+5. Decided 2026-12-09: keep the plan's path-based `claude_code` definition for the main results and
+   report the run without `.claude/commands/`, `.claude/agents/` and `templates/` files as a
+   sensitivity analysis in all three RQs (RQ3 already has it; RQ1 and RQ2 rerun by their owners).
 
 ---
 
