@@ -197,6 +197,15 @@ def main():
             to_example_paths=paths.get((r["repo_name"], r["later_tool"]), ""),
             rater1_label="", rater1_evidence="", rater2_label="", rater2_evidence="", final_label="",
         ))
+    # Keep labels already entered: rerunning must not wipe the raters' work.
+    label_cols = ["rater1_label", "rater1_evidence", "rater2_label", "rater2_evidence", "final_label"]
+    old_sheet = OUT / "switch_candidates_labeling.csv"
+    if old_sheet.exists():
+        done = {(r["repo_url"], r["from_tool"], r["to_tool"]): r for r in csv.DictReader(old_sheet.open())}
+        for row in sheet:
+            prev = done.get((row["repo_url"], row["from_tool"], row["to_tool"]))
+            if prev:
+                row.update({c: prev[c] for c in label_cols})
     write_csv("switch_candidates_labeling.csv", sheet)
 
     # Pairs active near the crawl end (plan risk 2), over all-date pairs.

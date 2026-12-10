@@ -10,6 +10,7 @@ python -m pip install -r requirements-rq2.txt
 python scripts/analyze_rq2.py
 python scripts/rq2_kappa.py   # after both raters fill the labeling sheet
 python scripts/rq2_claude_code_sensitivity.py   # sensitivity check, leaves primary outputs alone
+python scripts/rq2_report_figure.py   # report and slide figure from the outputs above
 ```
 
 `analyze_rq2.py` reads only `data/processed/repository_tool_pairs_all_dates.parquet`
@@ -145,8 +146,17 @@ needed. The 19 confirmed switches do not depend on the Claude Code files.
 - `sensitivity_claude_code_cleaned.json`, `tool_pairs_claude_code_cleaned.csv`:
   the sensitivity check above.
 
-## Remaining work
+## Sustained coexistence
 
-- Decide whether to report "sustained coexistence" (overlap of 30+ days)
-  separately from same-commit additions. This is a definition change from the
-  plan, so the report should state it.
+The report keeps the plan's definition (any overlap) as the main count and
+also reports pairs that overlap for 30 days or more (19 of 108) as sustained
+coexistence, because 57 coexisting pairs overlap for 0 days.
+
+## Report figure and text
+
+`python scripts/rq2_report_figure.py` reads `tool_pairs.csv` and the labeled
+sheet (it does not rerun the analysis) and writes `docs/figures/rq2-report.pdf`
+and `.png` (report) and `rq2-report-slide.png` (slides): (a) the 220 pairs by
+category with coexistence split at 30 days, (b) final labels of the 30
+uncensored candidates by direction. The RQ2 parts of the report are in
+`docs/report/rq2.tex`.
