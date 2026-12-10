@@ -9,6 +9,7 @@ parallel or replace one with another.
 python -m pip install -r requirements-rq2.txt
 python scripts/analyze_rq2.py
 python scripts/rq2_kappa.py   # after both raters fill the labeling sheet
+python scripts/rq2_claude_code_sensitivity.py   # sensitivity check, leaves primary outputs alone
 ```
 
 `analyze_rq2.py` reads only `data/processed/repository_tool_pairs_all_dates.parquet`
@@ -100,6 +101,33 @@ in new-adoption share in RQ1. `not_switch` cases mostly keep the old tool in
 use (editor tooling or both spec tools maintained), use the tools for different
 sub-projects, or the "spec" is not a spec (S10 is a slash-command definition).
 
+## Sensitivity: without non-spec Claude Code files
+
+Team decision: the results above stay the primary ones. As in RQ3, we rerun
+after dropping `claude_code` files under `.claude/commands/`, `.claude/agents/`
+or a `templates/` folder (563 of 1,323 Claude Code files), rebuild the
+all-date repository-tool pairs from the file data, and classify them with the
+same rules (`rq2_claude_code_sensitivity.py`). Without the filter the rebuild
+reproduces `repository_tool_pairs_all_dates.parquet` exactly (22,604 pairs).
+
+| Measure | Primary | Without non-spec Claude Code files |
+| --- | --- | --- |
+| All-date pairs | 22,604 | 22,089 |
+| Claude Code pairs | 815 | 300 |
+| Repositories with 2 or more tools | 203 | 172 |
+| Tool pairs | 220 | 184 |
+| Coexist | 108 | 85 |
+| Coexist with 30+ days of overlap | 19 | 15 |
+| Short gap | 77 | 68 |
+| Switch candidates, uncensored | 30 | 29 |
+| Switch candidates, censored | 5 | 2 |
+| Final labels (uncensored) | 19 switch, 7 not_switch, 4 unclear | 19 switch, 6 not_switch, 4 unclear |
+
+The candidates that drop out are S10 (labeled `not_switch`; its Claude Code
+"spec" is a slash-command file) and the censored S32, S33 and S34. No new
+candidate appears and no candidate changes category, so no relabeling is
+needed. The 19 confirmed switches do not depend on the Claude Code files.
+
 ## Outputs in `data/rq2/`
 
 - `tool_pairs.csv`: one row per tool pair with both periods, category,
@@ -114,6 +142,8 @@ sub-projects, or the "spec" is not a spec (S10 is a slash-command definition).
   each rater's independent labels and evidence.
 - `kappa.json`: agreement, Cohen's kappa and confusion table.
 - `summary.json`: counts, parameters, versions.
+- `sensitivity_claude_code_cleaned.json`, `tool_pairs_claude_code_cleaned.csv`:
+  the sensitivity check above.
 
 ## Remaining work
 

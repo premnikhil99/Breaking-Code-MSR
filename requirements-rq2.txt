@@ -1,4 +1,5 @@
 # RQ2 analysis dependencies (tested versions in data/rq2/summary.json).
 -r requirements.txt
 matplotlib>=3.9,<4
+pandas>=2.0,<3  # rq2_claude_code_sensitivity.py
 pytz>=2024.1
