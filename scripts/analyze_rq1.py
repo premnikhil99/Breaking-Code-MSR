@@ -49,6 +49,57 @@ for name,pairs in variants.items():
     countcol=next(k for k in old[0] if k not in ('month','spec_tool','adoption_month'))
     expected={(str(r.get('month',r.get('adoption_month')))[:7],r['spec_tool']):int(r[countcol]) for r in old}
     assert all(r['new_pairs']==expected.get((r['month'],r['spec_tool']),0) for r in rows),(name,countcol)
+# Rebuild from all dates so removing the earliest file can move a pair's adoption month.
+c.read_parquet(str(ROOT / 'data/processed/cleaned_spec_files_all_time.parquet')).create_view('retained_files')
+non_spec_path = r"\.claude/(?:commands|agents)/|(?:^|/)templates?/"
+c.execute("""
+    CREATE TEMP TABLE classified_files AS
+    SELECT *, spec_tool = 'claude_code' AND regexp_matches(coalesce(file_path, ''), ?) AS excluded
+    FROM retained_files
+""", [non_spec_path])
+c.execute("""
+    CREATE TEMP TABLE cleaned_pairs AS
+    SELECT repo_name, spec_tool, min(adoption_at) AS adoption_at, max(last_activity_at) AS last_activity_at
+    FROM classified_files WHERE NOT excluded GROUP BY repo_name, spec_tool
+""")
+cleaned_pairs = c.execute('SELECT repo_name, spec_tool, adoption_at FROM cleaned_pairs').fetchall()
+assert {p for p in primary if p[1] != 'claude_code'} == {p for p in cleaned_pairs if p[1] != 'claude_code'}
+cleaned_grid = grid(cleaned_pairs, tools)
+grids['claude_code_cleaned'] = cleaned_grid
+save('monthly_claude_code_cleaned.csv', cleaned_grid)
+cc_files, cc_excluded = c.execute("""
+    SELECT count(*), count(*) FILTER (WHERE excluded) FROM classified_files WHERE spec_tool='claude_code'
+""").fetchone()
+
+# Check how much high-volume repositories influence the file-weighted RQ3 result.
+query = c.execute("""
+    WITH repo_month AS (
+        SELECT strftime(adoption_at, '%Y-%m') AS month, repo_name, count(*) AS n,
+               sum(has_success_criteria) AS marked
+        FROM retained_files WHERE spec_tool='speckit' AND has_success_criteria IS NOT NULL
+          AND adoption_at >= ?::TIMESTAMPTZ AND adoption_at < ?::TIMESTAMPTZ
+        GROUP BY month, repo_name
+    ), ranked AS (
+        SELECT *, row_number() OVER (PARTITION BY month ORDER BY n DESC, repo_name) AS volume_rank
+        FROM repo_month
+    )
+    SELECT month, count(*) AS repositories, sum(n) AS specs, sum(marked) AS marked_specs,
+           sum(marked)/sum(n) AS file_share, avg(marked/n) AS equal_repo_share,
+           sum(n) FILTER (WHERE volume_rank <= 2) AS top_two_specs,
+           sum(marked) FILTER (WHERE volume_rank <= 2) AS top_two_marked
+    FROM ranked GROUP BY month ORDER BY month
+""", [MONTHS[0] + '-01', '2026-07-01'])
+columns = [col[0] for col in query.description]
+criteria = [dict(zip(columns, row)) for row in query.fetchall()]
+with (ROOT / 'data/rq3/monthly_profiles.csv').open() as f:
+    rq3_profile = {r['month']: r for r in csv.DictReader(f) if r['tool'] == 'speckit'}
+assert [r['month'] for r in criteria] == MONTHS
+for row in criteria:
+    reference = rq3_profile[row['month']]
+    assert row['specs'] == int(reference['n_specs'])
+    assert round(row['file_share'], 4) == float(reference['has_success_criteria'])
+save('speckit_success_criteria.csv', criteria)
+
 # Preserve pinned source and record hashes. Kiro is intentionally never pooled.
 provenance=[]
 for name in ['README.md','sample_repos.txt','data/kiro_files.parquet','data/kiro_repos.parquet','data/kiro_file_commits.parquet']:
@@ -78,7 +129,7 @@ for t in tools:
     summ.append(dict(spec_tool=t,window_pairs=sum(r['new_pairs'] for r in rr),pre_window_pairs=rr[0]['pre_window_pairs'],through_june_pairs=rr[-1]['cumulative_all_history'],peak_month=peak['month'],peak_new_pairs=peak['new_pairs']))
 save('tool_summary.csv',sorted(summ,key=lambda r:-r['window_pairs']))
 diffs=[]
-for name in ('with_caffeine','tie_exclusion'):
+for name in ('with_caffeine','tie_exclusion','claude_code_cleaned'):
     lookup={(r['month'],r['spec_tool']):r for r in grids[name]}
     for r in grids['primary']:
         other=lookup[r['month'],r['spec_tool']]
@@ -88,6 +139,7 @@ save('sensitivity_differences.csv',diffs)
 q=c.execute(f"SELECT repo_name,spec_tool,min(adoption_at) FROM '{ROOT}/data/processed/cleaned_spec_files_all_time.parquet' WHERE adoption_at<=last_activity_at GROUP BY repo_name,spec_tool").fetchall()
 qgrid=grid(q,tools);save('monthly_reversed_dates_excluded.csv',qgrid)
 quality=dict(reversed_file_intervals=c.execute(f"SELECT count(*) FROM '{ROOT}/data/processed/cleaned_spec_files_all_time.parquet' WHERE adoption_at>last_activity_at").fetchone()[0],changed_month_tool_cells=sum(a['new_pairs']!=b['new_pairs'] for a,b in zip(grids['primary'],qgrid)),kiro_unknown_template_flags=c.execute('SELECT count(*) FROM krepos WHERE repo_is_template IS NULL').fetchone()[0])
+quality.update(claude_code_all_date_files=cc_files, claude_code_files_excluded=cc_excluded)
 (OUT/'quality_checks.json').write_text(json.dumps(quality,indent=2)+'\n')
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'svg.fonttype':'none'})
 colors={'speckit':'#2563eb','openspec':'#dc6803'}

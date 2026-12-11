@@ -41,6 +41,28 @@ Dropping all content groups with tied earliest timestamps instead of choosing an
 
 The prepared retained files contain 13 reversed first/last timestamps. The primary analysis preserves the agreed preparation rules. An additional quality check removes these files and rebuilds pair adoption; its complete grid is `monthly_reversed_dates_excluded.csv`, and the audit is `quality_checks.json`. Only April Spec Kit changes, from 1,188 to 1,187 new pairs; the main result remains unchanged.
 
+### Claude Code command, agent, and template files
+
+The primary analysis keeps the project plan's path-based definition. For the sensitivity check we applied RQ3's exact path rule to Claude Code files across all dates. It removes files under `.claude/commands/`, `.claude/agents/`, and directories named `template` or `templates`. We rebuilt each repository–tool pair using the earliest surviving first commit and latest surviving last commit, then selected the ten adoption months. This excluded **563 of 1,323** all-date Claude Code files. [Monthly sensitivity results](../data/rq1/monthly_claude_code_cleaned.csv) · [Changes by month and tool](../data/rq1/sensitivity_differences.csv)
+
+| September 2025–June 2026 measure | Primary | Excluding those files |
+|---|---:|---:|
+| All new repository–tool pairs | 21,693 | 21,229 |
+| New Claude Code pairs | 749 | 285 |
+| March new pairs, all tools | 2,933 | 2,879 |
+| March OpenSpec pairs (share) | 1,260 (42.96%) | 1,260 (43.77%) |
+| March Spec Kit pairs (share) | 1,179 (40.20%) | 1,179 (40.95%) |
+
+The narrower rule reduces Claude Code window adoptions by **62%**. Every other tool retains its monthly counts. OpenSpec first passes Spec Kit in March in both runs, and its share increases under the narrower rule because the monthly denominator falls.
+
+## Why fewer new Spec Kit files contained Success Criteria
+
+Here the unit is a **new Spec Kit file**. RQ3 found that the share with the Success Criteria marker rose from **5.7% in September** to **62.5% in October** and **88.6% in November 2025**. It reached **89.6% in February 2026**, then fell to **60.6% in June**. Spec Kit added the mandatory section on October 6, 2025. The recorded upstream template history retains it through June. The heading audit found eight custom documents among 20 inspected Spec Kit files, illustrating how a project can use the folder convention with its own headings. RQ3 traced a separate change in Kitty Specs to its agent prompt. That evidence applies to Kitty Specs. [Monthly RQ3 profiles](../data/rq3/monthly_profiles.csv) · [Template history](../data/rq3/template_changes.csv) · [Heading audit and Kitty Specs investigation](rq3.md) · [Template-check figure](figures/rq3-speckit-template-check.png)
+
+Repository volume explains part of the size of the decline. In June, the two repositories with the most new Spec Kit files supplied **1,429 of 8,531** files. All 1,429 lacked the marker. The remaining files had a **72.8%** marker share (5,171 of 7,102). Giving each contributing repository equal weight within each month yields **91.5% in February and 79.4% in June**, a 12.1 percentage-point decline compared with 29.0 points when weighting by file. Both comparisons include the repositories contributing in each month. Neither identifies the prompt, template version, or motivation behind an individual file. [Monthly weighting and concentration check](../data/rq1/speckit_success_criteria.csv)
+
+An editable [RQ1 section for the team report](report/rq1.tex) includes the methodology, results, figure, and limitations.
+
 ## Kiro: separate curated sample
 
 The project plan's Kiro requirement is feasible. The official sample is pinned at GitHub commit `da606c822ea8428d09d7e4321856c34672a4723a`. The source README, exact sample repository list, and Kiro files, repository objects, and commit histories are downloaded to `data/rq1/kiro-source/` (git-ignored; the script fetches them when absent); `kiro_source_manifest.csv` gives immutable URLs and SHA-256 hashes. The official sample has 100 Kiro repositories. Four have no usable dated artifact histories; 96 supply dated pairs and 17,365 retained files. Three repository objects have unknown template flags; these remain included under the same `coalesce(flag,0)` convention as preparation.
