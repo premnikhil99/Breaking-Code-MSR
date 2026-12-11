@@ -1,0 +1,64 @@
+{
+  "rule": "\\.claude/(?:commands|agents)/|(?:^|/)templates?/",
+  "input": "data/processed/cleaned_spec_files_all_time.parquet",
+  "claude_code_files": 1323,
+  "claude_code_files_dropped": 563,
+  "all_pairs": {
+    "primary": 22604,
+    "cleaned": 22089
+  },
+  "claude_code_pairs": {
+    "primary": 815,
+    "cleaned": 300
+  },
+  "primary": {
+    "multi_tool_repositories": 203,
+    "tool_pairs": 220,
+    "coexist": 108,
+    "short_gap": 77,
+    "switch_candidates_uncensored": 30,
+    "switch_candidates_censored": 5,
+    "coexist_overlap_bins": {
+      "0 d": 57,
+      "< 1 d": 8,
+      "1-29 d": 24,
+      "30+ d": 19
+    }
+  },
+  "cleaned": {
+    "multi_tool_repositories": 172,
+    "tool_pairs": 184,
+    "coexist": 85,
+    "short_gap": 68,
+    "switch_candidates_uncensored": 29,
+    "switch_candidates_censored": 2,
+    "coexist_overlap_bins": {
+      "0 d": 42,
+      "< 1 d": 6,
+      "1-29 d": 22,
+      "30+ d": 15
+    }
+  },
+  "dropped_candidates": [
+    "S10",
+    "S32",
+    "S33",
+    "S34"
+  ],
+  "dropped_candidate_labels": {
+    "S10": "not_switch",
+    "S32": "censored",
+    "S33": "censored",
+    "S34": "censored"
+  },
+  "new_candidates": [],
+  "candidates_changing_category": [],
+  "cleaned_final_labels": {
+    "not_switch": 6,
+    "switch": 19,
+    "unclear": 4
+  },
+  "python": "3.12.14",
+  "duckdb": "1.5.6",
+  "generated_at": "2026-12-10T09:26:41+00:00"
+}

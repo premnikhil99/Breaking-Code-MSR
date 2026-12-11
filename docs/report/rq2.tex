@@ -1,0 +1,157 @@
+% RQ2 parts of the final report (Young Hur). Paste each block into the matching
+% section of the team report. Numbers come from data/rq2/summary.json,
+% kappa.json, switch_candidates_labeling.csv and
+% sensitivity_claude_code_cleaned.json. Figure: scripts/rq2_report_figure.py.
+
+% ---------------------------------------------------------------- Introduction
+% One-sentence answer for the RQ list in the introduction:
+% RQ2: Using more than one SDD tool is rare (203 of 22,393 repositories). When it
+% happens the tools mostly overlap in time, and real switches are few (19
+% confirmed) and run mostly from Spec Kit to OpenSpec.
+
+% ------------------------------------------------------------- Methodology
+\subsection{RQ2: Coexistence and switching}
+\label{sec:method-rq2}
+
+\paragraph{Data.}
+RQ2 uses the all-date repository-tool pairs (22,604 pairs in 22,393
+repositories), not the September 2025 to June 2026 window, because a switch
+can start from a tool adopted before the window. We keep the 203 repositories
+with two or more tools (196 with two, 6 with three, 1 with four), which give
+220 unordered tool pairs.
+
+\paragraph{Classification.}
+Each tool's active period in a repository is [adoption, last activity], the
+earliest first commit and the latest last commit of its spec files. For each
+pair of tools we assign one category:
+\begin{itemize}
+  \item \emph{coexist}: the two periods overlap;
+  \item \emph{short gap}: no overlap, and the later tool is adopted less than
+        30 days after the earlier tool's last activity;
+  \item \emph{switch candidate}: no overlap and a gap of 30 days or more;
+  \item \emph{censored}: a switch candidate whose earlier tool was active within
+        90 days of the crawl end (2026-07-11). We cannot yet tell whether that
+        tool was abandoned, so censored candidates are not labeled.
+\end{itemize}
+Both thresholds were fixed in the project plan before we looked at results.
+Because the 30-day gap is a choice, we also count candidates at gaps of 1, 7,
+14, 60, 90 and 180 days.
+
+\paragraph{Overlap length.}
+A single-commit spec has a period of one instant, so two tools added in the
+same commit ``overlap'' for zero days. We therefore also report
+\emph{sustained} coexistence, an overlap of 30 days or more, next to the plan's
+definition (any overlap).
+
+\paragraph{Manual labeling.}
+A date gap does not prove a switch. Two team members independently labeled the
+30 uncensored candidates as \emph{switch}, \emph{not\_switch} or \emph{unclear}
+from the commit history, README and spec folders, following a written guide
+(\texttt{docs/rq2-labeling-guide.md}), and recorded one line of evidence (for
+example a commit SHA) per candidate. We computed Cohen's $\kappa$ before
+discussing any disagreement. Disagreements were then resolved with one rule: a
+switch needs repeated use of the new tool or an explicit setup or migration
+commit; a single new-tool commit with no later spec work is \emph{unclear}; if
+the old tool's folder is still changed after the new tool arrives, it is
+\emph{not\_switch}.
+
+% ----------------------------------------------------------------- Results
+\subsection{RQ2: Do multi-tool repositories run tools in parallel or replace one?}
+\label{sec:results-rq2}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/rq2-report.pdf}
+  \caption{RQ2. (a) Category of each of the 220 tool pairs; coexisting pairs
+  are split at 30 days of overlap. (b) Final labels of the 30 uncensored switch
+  candidates by direction (earlier tool to later tool).}
+  \label{fig:rq2}
+\end{figure}
+
+\paragraph{Multi-tool use is rare.}
+Only 203 of 22,393 repositories (0.9\%) have specs from more than one tool. The
+most common combination is OpenSpec with Spec Kit (93 repositories: 37 coexist,
+40 short gap, 16 switch candidates).
+
+\paragraph{Coexistence is common but mostly short.}
+Of the 220 pairs, 108 coexist, 77 have a short gap and 35 are switch candidates
+(Figure~\ref{fig:rq2}a). Most coexistence is not long-term parallel use: 57 of
+the 108 overlapping pairs overlap for zero days, and in 35 both tools have the
+same adoption timestamp, usually one commit that added both. Only 19 pairs
+overlap for 30 days or more.
+
+\paragraph{Switches are real but few.}
+Of the 35 candidates, 5 are censored. The raters agreed on 24 of the 30
+uncensored candidates (80\%, Cohen's $\kappa = 0.62$ with expected agreement
+0.47, substantial on the Landis and Koch scale). Five of the six disagreements
+were between \emph{switch} or \emph{not\_switch} and \emph{unclear}; one was a
+direct \emph{switch} versus \emph{not\_switch} disagreement. After resolution, 19
+are switches, 7 are not switches and 4 are unclear. Not-switch cases keep the
+old tool in use (for example editor command folders still changed after the
+new tool arrived), use the two tools for different subprojects, or have a
+``spec'' that is a slash-command file.
+
+\paragraph{Switches run mostly one way.}
+Ten of the 19 confirmed switches go from Spec Kit to OpenSpec (out of 15
+candidates in that direction), and no confirmed switch goes from OpenSpec to
+Spec Kit (Figure~\ref{fig:rq2}b). This matches the shift in new-adoption share
+from Spec Kit to OpenSpec in RQ1.
+
+\paragraph{Sensitivity.}
+The candidate count depends on the gap threshold: 69 uncensored candidates at
+1 day, 30 at 30 days and 13 at 90 days. We also reran RQ2 without Claude Code
+files under \texttt{.claude/commands/}, \texttt{.claude/agents/} or a
+\texttt{templates/} folder (563 of 1,323 Claude Code files), the same rule as
+in RQ3 (Table~\ref{tab:rq2-sens}). Multi-tool repositories drop from 203 to
+172, but no new candidate appears and no candidate changes category; the only
+labeled candidate that drops out (S10) was already \emph{not\_switch}. The 19
+confirmed switches are unchanged.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{RQ2 counts with and without non-spec Claude Code files.}
+  \label{tab:rq2-sens}
+  \begin{tabular}{lrr}
+    \hline
+    & Primary & Without non-spec files \\
+    \hline
+    Multi-tool repositories & 203 & 172 \\
+    Tool pairs & 220 & 184 \\
+    Coexist (30+ days overlap) & 108 (19) & 85 (15) \\
+    Short gap & 77 & 68 \\
+    Switch candidates, uncensored & 30 & 29 \\
+    Switch candidates, censored & 5 & 2 \\
+    Final labels (switch / not / unclear) & 19 / 7 / 4 & 19 / 6 / 4 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\paragraph{Answer to RQ2.}
+Repositories that use more than one SDD tool mostly use them together, though
+often only for a moment in a single commit. Replacing one tool with another
+happens in 19 confirmed cases among 203 multi-tool repositories, and most of
+these move from Spec Kit to OpenSpec.
+
+% ------------------------------------------------- Threats (RQ2 items)
+% For the shared threats-to-validity section.
+\paragraph{RQ2 threats.}
+\begin{itemize}
+  \item \emph{Right censoring.} 48.8\% of all pairs were active in the last
+        90 days of the crawl, so a tool that looks active may be abandoned
+        soon after. We mark such candidates as censored and make no claim about
+        abandonment rates.
+  \item \emph{Activity from file timestamps.} SpecMine records files present
+        at the crawl, so deleted specs are invisible and a tool's period can be
+        too short. Raters therefore checked the commit history, not only the
+        dates.
+  \item \emph{Rater judgment.} Labels depend on reading commits. Two raters
+        labeled independently and we report $\kappa$ before resolving
+        disagreements with a written rule.
+  \item \emph{Small sample.} 30 labeled candidates are too few to estimate a
+        switching rate, so we report switching as a labeled case study and use
+        coexistence as the main RQ2 result.
+  \item \emph{Threshold choice.} The 30-day gap and 90-day censoring window
+        are choices; we report the candidate count across gaps from 1 to 180
+        days.
+\end{itemize}
