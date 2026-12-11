@@ -275,6 +275,9 @@ are the result (checked 2026-11-10).
 `docs/figures/`: `rq3-mean-similarity.png` (trend plot), `rq3-pairwise-similarity.png`,
 `rq3-profile-heatmap.png`, `rq3-speckit-template-check.png`, `rq3-kiro-sample.png`.
 
+Report section for the team report (methodology, results, figure, sensitivity table, RQ3
+threats): [`docs/report/rq3.tex`](report/rq3.tex).
+
 ## Next steps for the final report
 
 1. Use the fixed-set and per-pair results as the main RQ3 evidence; report the all-tools slope only
