@@ -1,0 +1,46 @@
+% Threats to validity shared by all RQs. DRAFT to start the report; Druthi owns
+% this section, so revise or replace this file. RQ-specific threats stay at the
+% end of the RQ sections (rq1.tex "Coverage and interpretation", rq2.tex and
+% rq3.tex "threats" paragraphs).
+
+\section{Threats to validity}
+\label{sec:threats}
+
+This section covers threats shared by all three research questions; threats
+specific to one question are discussed at the end of its section.
+
+\paragraph{Construct validity.}
+Adoption is the first captured commit of a tool's spec file, which can reflect
+copied or imported files and says nothing about installations or continued
+use. Tool attribution comes from file paths, so a label means that a file sits
+in a tool's folder layout, not that it follows the tool's template: 42\% of
+the files attributed to Claude Code are not specifications, and 8 of 20
+inspected Spec Kit files use their own structure. We keep the planned
+attribution for the main results and rerun every RQ without the Claude Code
+files that are not specs. The section markers record presence only, not order,
+wording or content.
+
+\paragraph{Internal validity.}
+The results depend on preparation choices: excluding generic path buckets,
+caffeine and template repositories, keeping the earliest copy of duplicated
+content, and the analysis window. We fixed these rules in the project plan
+before looking at results and report sensitivity checks for the consequential
+ones (caffeine, tied duplicates, the switch gap, Claude Code files). Thirteen
+retained files have a first commit later than their last commit; rebuilding
+RQ1 without them changes one month--tool count by one. Tools active near the
+crawl end may still be abandoned later, so we make no claims about abandonment.
+
+\paragraph{External validity.}
+SpecMine covers public GitHub repositories and files named \texttt{spec.md} or
+\texttt{specs.md}; private projects, other file names and deleted specs are
+missing. The window covers only ten months of a young and fast-changing tool
+ecosystem, so we describe this period and do not forecast. The Kiro results
+come from a curated sample of 100 repositories and describe that sample only.
+
+\paragraph{Reliability.}
+All numbers come from deterministic scripts on pinned data revisions, and a
+clean rerun reproduces every table and figure. The manual steps are documented:
+two raters labeled switch candidates independently following a written guide,
+with Cohen's $\kappa$~\cite{cohen1960} computed before disagreements were
+resolved, and the
+heading check that validates the section markers uses a fixed, recorded sample.

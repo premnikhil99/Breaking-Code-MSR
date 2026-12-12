@@ -1,0 +1,197 @@
+% CS 520 final report, team Breaking Code.
+% Compile from docs/report/:  pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Figures are referenced as figures/<name>; \graphicspath finds them in
+% docs/figures/ (repository) or in a figures/ folder next to main.tex (Overleaf).
+% Files: data.tex (dataset and preparation), rq1.tex, rq2.tex, rq3.tex (one per
+% RQ, owned by their authors), threats.tex (shared threats), references.bib.
+
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.4em}
+\graphicspath{{../}{./}}
+\setlength{\emergencystretch}{3em}
+
+\title{Competing Tool Families in Spec-Driven Development:\\
+Growth, Coexistence, and Template Convergence}
+\author{Prem Nikhil Balla \and Hetansh Shah \and Young Hur \and
+Sai Venkatalaxmi Druthi Kommineni\\[4pt]
+\normalsize Team Breaking Code, CS 520 Final Project (MSR 2027 Mining Challenge)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Spec-driven development (SDD) tools such as GitHub Spec Kit and OpenSpec have AI
+coding agents write a structured specification before any code, and each tool
+ships its own spec template. Using SpecMine v1.0, a corpus of 470,795 spec files
+from 73,030 GitHub repositories, we study how competing SDD tools grow, coexist
+or replace one another, and whether their templates converge. After filtering we
+analyze 22,604 repository--tool pairs. New adoptions grew from 665 in September
+2025 to a peak of 3,349 in May 2026, and OpenSpec overtook Spec Kit in monthly
+new adoptions in March 2026. Only 203 repositories (0.9\%) use more than one
+tool; their tools mostly overlap in time, and two raters ($\kappa = 0.62$)
+confirmed 19 switches, 10 of them from Spec Kit to OpenSpec. Template profiles
+built from 15 section markers do not converge: the average similarity between
+tools rises only because new tools enter the comparison, and for a fixed set of
+tool pairs the trend is flat, with pairs moving in both directions. Vendor
+changes to templates and agent prompts reshape individual tools within weeks.
+Scripts that reproduce every number accompany the report.
+\end{abstract}
+
+% ================================================================ Introduction
+\section{Introduction}
+\label{sec:intro}
+
+AI coding agents can now turn a written description into working code. A
+growing family of \emph{spec-driven development} (SDD) tools builds on this: the
+developer and the agent first write a specification (requirements, user
+stories, acceptance criteria), and the agent then plans and implements from it.
+Within about a year, several such tools appeared, among them GitHub Spec
+Kit~\cite{speckit}, OpenSpec~\cite{openspec}, Kiro, Spec Kitty~\cite{speckitty},
+Agent OS and Conductor. Each defines its own folder layout and its own spec
+template.
+
+When several tools compete for the same job, practitioners may settle on one,
+use several side by side, or move from one to another, and the tools' formats
+may drift towards a common structure. The MSR 2027 Mining Challenge asks this
+question for SDD: \emph{How do the competing tool families grow, coexist, or
+displace one another, and do their document templates converge toward a shared
+structure?} We answer it with the SpecMine dataset~\cite{specmine} through
+three research questions:
+
+\begin{description}[leftmargin=0pt]
+  \item[RQ1] \emph{How does monthly adoption of each SDD tool change over
+        time?} New adoptions grew about fivefold, from 665 a month to 3,349 at
+        the May 2026 peak, and OpenSpec overtook Spec Kit in monthly new
+        adoptions in March 2026 while Spec Kit kept the larger cumulative total.
+  \item[RQ2] \emph{In repositories using more than one tool, do the tools run in
+        parallel or does one replace another?} Using more than one tool is rare
+        (203 of 22,393 repositories). When it happens the tools mostly overlap
+        in time, and real switches are few (19 confirmed, with substantial
+        agreement between raters, $\kappa = 0.62$~\cite{cohen1960,landis1977})
+        and run mostly from Spec Kit to OpenSpec.
+  \item[RQ3] \emph{Do the section structures of specs from different tools
+        become more similar over time?} No. The tools keep distinct section
+        structures; the average similarity rises only because three tools enter
+        the comparison in December 2025, and for the same tool pairs it is
+        flat, with pairs moving in both directions.
+\end{description}
+
+Together, the results describe a field that consolidates in adoption, with
+OpenSpec gaining on Spec Kit, while the tools' formats stay distinct and are
+set by each vendor. Section~\ref{sec:background} introduces SDD and the tools,
+Section~\ref{sec:data} the dataset and the shared data preparation, and
+Sections~\ref{sec:rq1}--\ref{sec:rq3} each research question with its approach,
+results and specific threats. Section~\ref{sec:discussion} discusses the
+results together, Section~\ref{sec:threats} covers shared threats to validity,
+and Section~\ref{sec:conclusion} concludes.
+
+% ================================================================ Background
+\section{Spec-driven development tools}
+\label{sec:background}
+
+In SDD, a feature starts as a Markdown specification that an AI agent helps
+write and then implements, usually followed by a plan and a task list. The
+tools differ in where specs live and which sections a spec should have.
+\emph{Spec Kit}~\cite{speckit}, from GitHub, stores each feature in a numbered
+folder (\texttt{specs/NNN-feature/spec.md}) and provides a template with
+mandatory sections for user scenarios and testing (prioritized user stories
+with acceptance scenarios and edge cases), requirements and, since October 2025,
+success criteria. \emph{OpenSpec}~\cite{openspec} describes changes as
+proposals; its specs consist of requirements written as ``the system SHALL''
+statements, each with scenarios in WHEN/THEN form. \emph{Spec
+Kitty}~\cite{speckitty}, recorded in SpecMine as Kitty Specs, is derived from
+Spec Kit and stores specs under \texttt{kitty-specs/}. \emph{Kiro} splits a
+spec into \texttt{requirements.md}, \texttt{design.md} and \texttt{tasks.md},
+and its requirements often use the EARS notation~\cite{mavin2009ears}.
+\emph{Agent OS} and \emph{Conductor} are further frameworks with their own spec
+templates, and \emph{Claude Code} specs are files that developers keep for the
+Claude Code agent without a vendor template.
+
+SpecMine attributes each spec file to a tool from its path and records, for
+every file, 15 binary markers for common sections (for example overview,
+requirements, acceptance criteria, user stories, success criteria, edge cases,
+non-goals, EARS-style requirements and Gherkin scenarios). We use these markers
+to compare the tools' structures in RQ3.
+
+% ================================================================ Data
+\input{data}
+
+% ================================================================ RQ1
+\section{RQ1: Adoption growth}
+\label{sec:rq1}
+\input{rq1}
+
+% ================================================================ RQ2
+\section{RQ2: Coexistence and switching}
+\label{sec:rq2}
+\input{rq2}
+
+% ================================================================ RQ3
+\section{RQ3: Template convergence}
+\label{sec:rq3}
+\input{rq3}
+
+% ================================================================ Discussion
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Competition happens in adoption, not in structure.}
+RQ1 and RQ2 point the same way: OpenSpec's share of new adoptions rose from
+1\% to 53\% over the ten months, and most confirmed switches go from Spec Kit to
+OpenSpec. Yet RQ3 shows that this competition does not pull the formats
+together. Spec Kit and OpenSpec, the two largest tools, remain the least
+similar pair (cosine 0.31--0.43) with no trend. Developers seem to choose
+between formats rather than blend them, so the field consolidates in usage
+while the formats stay distinct.
+
+\paragraph{Vendors set the structure.}
+Changes made by a vendor reach that tool's specs within weeks: after Spec Kit
+added a mandatory success-criteria section, the share of new Spec Kit specs
+with it rose from 5.7\% to 88.6\% in two months, and Kitty Specs lost most of
+its user-story headings right after Spec Kitty changed its agent prompt. A
+spec's structure therefore follows its tool and the tool's current version.
+A shared format would need coordination between vendors rather than emerging
+on its own, and studies of spec structure need the dates of template and
+prompt changes to interpret trends.
+
+\paragraph{Lessons for mining SDD artifacts.}
+Several results depend on measurement choices that are easy to get wrong.
+(1)~\emph{Composition:} an average over tools can rise only because tools
+enter it, so trends should be checked on a fixed set of tools.
+(2)~\emph{Weighting:} a few high-volume repositories can dominate file counts;
+giving each repository equal weight shrinks the drop in Spec Kit's
+success-criteria share from 29 to 12 percentage points. (3)~\emph{Attribution:} path-based tool labels are
+noisy (42\% of Claude Code files are not specs). (4)~\emph{Timing:} most
+``coexistence'' is two tools added in one commit (57 of 108 overlaps last zero
+days), so overlap length matters as much as overlap.
+
+% ================================================================ Threats
+\input{threats}
+
+% ================================================================ Conclusion
+\section{Conclusion}
+\label{sec:conclusion}
+
+Using 22,604 repository--tool pairs from SpecMine, we found that SDD adoption
+grew quickly between September 2025 and June 2026, with OpenSpec overtaking
+Spec Kit in new adoptions; that repositories rarely use more than one tool and
+mostly use them together when they do, with 19 confirmed switches that run
+mainly from Spec Kit to OpenSpec; and that the tools' spec templates do not
+converge, since the apparent rise in similarity comes from tools entering the
+comparison. Future work could follow the ecosystem beyond this ten-month
+window, study who adopts SDD (newcomers or experienced maintainers, languages
+and team sizes) and how adoption spreads across ecosystems, and use SpecMine's
+pull-request layer to see how specs change during review.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

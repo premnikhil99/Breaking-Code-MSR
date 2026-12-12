@@ -1,0 +1,89 @@
+% Dataset and shared data preparation. DRAFT to start the report; Druthi owns
+% methodology, so revise or replace this file. Numbers come from the README
+% (Rules taken from the project plan), data/processed/filtering_counts.csv and
+% data/processed/run_metadata.json.
+
+\section{Dataset and data preparation}
+\label{sec:data}
+
+\paragraph{SpecMine.}
+We use SpecMine v1.0~\cite{specmine}, a corpus of SDD artifacts mined from
+public GitHub repositories (July 2026 snapshot, crawl end 11 July 2026). Its
+broad census contains 470,795 \texttt{spec.md} and \texttt{specs.md} files from
+73,030 repositories. SpecMine attributes each file to one of 17 named SDD tools
+from its path, or to one of four generic path buckets when no tool can be
+identified. A separate Kiro census covers 98,574 \texttt{.kiro/specs} artifacts
+in 12,910 repositories, but the v1.0 release ships Kiro files without commit
+dates; dated Kiro histories exist only for the 100 Kiro repositories of the
+official 500-repository sample~\cite{specmine-sample}. We query the per-table
+Parquet mirror on Hugging Face with DuckDB, pinned to revision
+\texttt{ca682c6}, and use the \texttt{spec\_files} table (repository, tool,
+first and last commit of each file, content hash, number of commits, template
+flag) together with the 15 binary section markers of
+\texttt{spec\_content\_features}. All numbers except the Kiro results come from
+the full release.
+
+\paragraph{Unit of analysis.}
+The unit is a \emph{repository--tool pair}. A tool's adoption in a repository
+is the earliest first commit among the tool's spec files there, and its last
+activity is the latest last commit.
+
+\paragraph{Filtering.}
+We fixed the filtering rules in the project plan before looking at results and
+apply them in order (Table~\ref{tab:filtering}):
+\begin{enumerate}
+  \item drop the four generic path buckets, whose files cannot be attributed
+        to a tool;
+  \item drop \emph{caffeine}, whose specs come from auto-generated single
+        applications (13,749 repository--tool pairs; kept as an RQ1
+        sensitivity check);
+  \item drop template repositories;
+  \item drop files with a missing first or last commit date, and files dated
+        after the crawl end;
+  \item when identical content appears under more than one tool in a
+        repository, keep only the earliest copy (ties, 32 groups, broken by
+        tool name and file hash; an RQ1 sensitivity check drops these groups).
+\end{enumerate}
+The result is 346,406 spec files and 22,604 repository--tool pairs in 22,393
+repositories. RQ2 uses all of these pairs, because a switch can start from a
+tool adopted earlier. RQ1 and RQ3 analyze the ten months from September 2025 to
+June 2026: 21,693 pairs adopted in that window (98 pairs are older, and 813
+fall in the partial month of July 2026). For 247 retained files SpecMine has no
+feature record, so they have no section markers and RQ3 drops them.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Spec files remaining after each filtering step.}
+  \label{tab:filtering}
+  \begin{tabular}{lrr}
+    \hline
+    Step & Removed & Remaining \\
+    \hline
+    SpecMine broad census & & 470,795 \\
+    Generic path buckets & 106,949 & 363,846 \\
+    Caffeine & 14,262 & 349,584 \\
+    Template repositories & 1,981 & 347,603 \\
+    Missing commit date & 1,113 & 346,490 \\
+    After crawl end & 0 & 346,490 \\
+    Duplicate content across tools & 84 & 346,406 \\
+    \hline
+    Repository--tool pairs, all dates & & 22,604 \\
+    \quad adopted Sep 2025 -- Jun 2026 & & 21,693 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\paragraph{Claude Code files that are not specs.}
+Reading raw specs for RQ3 showed that 42\% of the new files attributed to
+Claude Code are slash-command or agent definitions and templates
+(\texttt{.claude/commands/}, \texttt{.claude/agents/}, \texttt{templates/})
+rather than specifications. We keep SpecMine's path-based attribution for the
+main results, as planned, and rerun every RQ without these 563 files (of 1,323
+Claude Code files) as a sensitivity check.
+
+\paragraph{Reproducibility.}
+One script prepares the data and one or more scripts per RQ produce every
+table and figure; all are deterministic and record their inputs and versions.
+Code, prepared data and results are in our repository\footnote{%
+\url{https://github.com/premnikhil99/Breaking-Code-MSR}}.

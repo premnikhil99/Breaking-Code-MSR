@@ -13,7 +13,7 @@
 % the same tool pairs it is flat, with pairs moving in both directions.
 
 % ------------------------------------------------------------- Methodology
-\subsection{RQ3: Template convergence}
+\subsection{Approach}
 \label{sec:method-rq3}
 
 \paragraph{Template profiles.}
@@ -31,8 +31,8 @@ OpenSpec, Claude Code, Agent OS, Kitty Specs and Conductor (315,259 new specs;
 In each month we compute the cosine similarity between the profiles of every
 pair of tools present (1 means the same mix of sections, 0 none in common) and
 take the mean over pairs. We fit a linear trend to the monthly mean and report
-its slope with a 95\% confidence interval from 1,000 bootstrap replicates that
-resample specs within each tool-month. Each pair also gets its own trend and
+its slope with a 95\% confidence interval from 1,000 bootstrap
+replicates~\cite{efron1993} that resample specs within each tool-month. Each pair also gets its own trend and
 interval, which we classify as \emph{up}, \emph{down} or \emph{unclear} (the
 interval includes zero).
 
@@ -59,7 +59,7 @@ the comparison on the 100 repositories of the official sample
 main data, and rerun it without the largest repositories.
 
 % ----------------------------------------------------------------- Results
-\subsection{RQ3: Do the section structures of different tools become more similar?}
+\subsection{Results}
 \label{sec:results-rq3}
 
 \begin{figure}[t]
