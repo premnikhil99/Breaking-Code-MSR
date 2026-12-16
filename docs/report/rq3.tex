@@ -1,0 +1,195 @@
+% Section 6: RQ3. Numbers come from data/rq3/summary.json,
+% trend_summary.csv, pair_trends.csv, monthly_profiles.csv,
+% kitty_specs_check_summary.csv, kiro_summary.json,
+% kiro_sensitivity_largest_repos.csv, template_changes.csv and
+% heading_agreement.csv. Figure: scripts/rq3_template_convergence.py
+% (docs/figures/rq3-mean-similarity.png; make docs/figures available as figures/).
+
+% ------------------------------------------------------------- Methodology
+\subsection{Methodology}
+\label{sec:method-rq3}
+
+\paragraph{Template profiles.}
+SpecMine marks every spec file with 15 binary section markers (for example
+overview, requirements, acceptance criteria, user stories, success criteria,
+edge cases, non-goals, EARS-style ``shall'' requirements and Gherkin
+scenarios). For each tool and month, a tool's \emph{template profile} is the
+share of its new specs (first commit in that month) that contain each marker.
+We use only tool-months with at least 30 new specs. Six tools reach this in at
+least 6 of the 10 months, the same six as in the project plan: Spec Kit,
+OpenSpec, Claude Code, Agent OS, Kitty Specs and Conductor (315,259 new specs;
+247 files without a feature record are dropped).
+
+\paragraph{Similarity and trend.}
+In each month we compute the cosine similarity between the profiles of every
+pair of tools present (1 means the same mix of sections, 0 none in common) and
+take the mean over pairs. We fit a linear trend to the monthly mean and report
+its slope with a 95\% confidence interval from 1,000 bootstrap
+replicates~\cite{efron1993} that resample specs within each tool-month. Each pair also gets its own trend and
+interval, which we classify as \emph{up}, \emph{down} or \emph{unclear} (the
+interval includes zero).
+
+\paragraph{Composition check.}
+The set of tools that qualify changes over time: three tools before December
+2025 and five or six afterwards. A mean over pairs can therefore rise only
+because new tools enter it. We also fit the trend over a fixed set of 10 pairs,
+the five tools observed in every month from December 2025.
+
+\paragraph{Decision rule.}
+As fixed in the project plan, we call the templates converging only if the
+interval is above zero \emph{and} the per-pair trends agree.
+
+\paragraph{Vendor changes and validation.}
+We dated changes to the official Spec Kit, OpenSpec and Spec Kitty templates
+from their Git histories, and for Spec Kitty also its agent prompt. To check
+the markers, we read the headings of 20 random new specs per tool (120 specs).
+Sensitivity runs use only never-edited specs (SpecMine's markers describe the
+captured version), 14 markers (without \texttt{has\_user\_scenarios}), and
+Claude Code without files under \texttt{.claude/commands/},
+\texttt{.claude/agents/} or a \texttt{templates/} folder. For Kiro we repeat
+the comparison on the 100 repositories of the official sample
+(\texttt{requirements.md} files, repository bootstrap), never pooled with the
+main data, and rerun it without the largest repositories.
+
+% ----------------------------------------------------------------- Results
+\subsection{Results}
+\label{sec:results-rq3}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/rq3-mean-similarity.png}
+  \caption{RQ3. Monthly mean pairwise cosine similarity of the tools' template
+  profiles, over all eligible tools (blue) and over a fixed set of 10 pairs from
+  December 2025 (orange). Bands are 95\% bootstrap intervals; numbers above the
+  axis count the tools with at least 30 new specs that month; dotted lines mark
+  Spec Kit template changes.}
+  \label{fig:rq3}
+\end{figure}
+
+\paragraph{The tools use distinct templates.}
+OpenSpec specs consist of requirements (98\% of new specs) with scenarios
+(97\%) and EARS-style ``shall'' statements (87\%), and almost nothing else.
+Spec Kit specs have user stories (80\%), success criteria (73\%) and edge cases
+(71\%). Kitty Specs is close to Spec Kit, Agent OS combines user stories with
+an out-of-scope section, Conductor uses an overview with acceptance criteria,
+and Claude Code specs are free-form (its most common marker, Gherkin
+scenarios, appears in 25\% of specs). The two largest
+tools, Spec Kit and OpenSpec, stay far apart (cosine 0.31--0.43) with no trend
+($-0.0006$ per month, CI $[-0.0012, +0.0001]$).
+
+\paragraph{The average rises only because tools enter it.}
+The mean pairwise similarity rises from 0.475 in September 2025 to 0.555 in
+June 2026 (slope $+0.0075$ per month, 95\% CI $[+0.0055, +0.0094]$). Almost all
+of the rise is one step between November (0.478, three tools) and December
+2025 (0.555, six tools), when Claude Code, Kitty Specs and Conductor first
+reach 30 new specs per month; after that the mean stays between 0.547 and
+0.592 (Figure~\ref{fig:rq3}). Over the fixed set of 10 pairs the slope is
+$+0.0029$ per month with a CI of $[-0.0009, +0.0119]$, which includes zero.
+
+\paragraph{Pairs move in both directions.}
+Of the 15 pairs, 3 move closer, 5 move apart and 7 are unclear. The pairs that
+move closer are Kitty Specs--Conductor ($+0.0295$ per month), OpenSpec--Kitty
+Specs ($+0.0264$) and Spec Kit--Conductor ($+0.0030$); the pairs that move
+apart are Spec Kit--Kitty Specs ($-0.0323$), Agent OS--Kitty Specs
+($-0.0236$), OpenSpec--Agent OS ($-0.0151$), OpenSpec--Conductor ($-0.0075$)
+and Spec Kit--Agent OS ($-0.0069$).
+
+\paragraph{The largest movement is one tool changing its own format.}
+Kitty Specs, from the Spec Kitty tool, matches Spec Kit's profile almost
+exactly in November--February (cosine 0.99) and drops to 0.84 in April--June. Its new
+specs largely stop using user-story headings (92\% in November--February, 14\%
+in April--June), ``(mandatory)'' labels (62\% to 8\%) and edge cases (86\% to
+41\%). Spec Kitty's template file kept these sections; what changed is its
+agent prompt, which from version 3.0.0 (30 March 2026) tells the agent not to
+read the template file. The drop appears right after that release and across
+repositories, including one developer who went from 98\% user stories to none.
+Kitty Specs is small, though: three repositories write 72\% of its
+April--June specs, so the prompt change is the most likely explanation rather
+than a proven one. This one change accounts for two of the three pairs that
+move closer; without Kitty Specs only Spec Kit--Conductor does. It is a vendor
+effect inside one tool, not tools moving towards each other.
+
+\paragraph{Vendor changes shape individual tools.}
+After Spec Kit added a mandatory Success Criteria section on 6 October 2025,
+the share of new Spec Kit specs with that section rose from 5.7\% in
+September to 62.5\% in October and 88.6\% in November. The share later falls
+to 60.6\% by June 2026, partly because a few high-volume repositories omit the
+section (Section~\ref{sec:results-rq1}). Template changes can therefore move a
+tool's profile on their own, but none of them produced the December jump in
+the cross-tool mean.
+
+\paragraph{Marker and label checks.}
+In the 120 inspected specs, 14 of the 15 markers agree with the headings in at
+least 95\% of cases. \texttt{has\_user\_scenarios} also fires on ``User
+Stories'' headings (83\% agreement) and equals \texttt{has\_user\_story} in
+99\% of specs, so it counts the same thing twice. Tool labels come from file
+paths: 42\% of new Claude Code files (506 of 1,219) are slash-command or agent
+definitions or templates rather than specs, and 8 of 20 inspected Spec Kit
+files use their own structure inside Spec Kit's folder layout.
+
+\paragraph{Sensitivity.}
+No run meets the decision rule (Table~\ref{tab:rq3-sens}). Two runs give a
+fixed-set interval above zero, but over a smaller set of pairs (3 and 6), and
+in both the per-pair trends still point in different directions.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{RQ3 trends per month in mean pairwise similarity (95\% CI) and the
+  direction of the per-pair trends.}
+  \label{tab:rq3-sens}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lccc}
+    \hline
+    Analysis & All tools & Fixed set (pairs) & Up / down / unclear \\
+    \hline
+    Main (15 markers) & $+0.0075$ $[+0.0055, +0.0094]$ & $+0.0029$ $[-0.0009, +0.0119]$ (10) & 3 / 5 / 7 \\
+    Never-edited specs & $+0.0075$ $[+0.0050, +0.0087]$ & $+0.0030$ $[+0.0014, +0.0046]$ (3) & 3 / 5 / 7 \\
+    14 markers & $+0.0080$ $[+0.0060, +0.0100]$ & $+0.0029$ $[-0.0015, +0.0113]$ (10) & 3 / 6 / 6 \\
+    Claude Code cleaned & $+0.0073$ $[+0.0047, +0.0087]$ & $+0.0054$ $[+0.0034, +0.0072]$ (6) & 2 / 5 / 8 \\
+    \hline
+  \end{tabular}}
+\end{table}
+
+\paragraph{Kiro sample.}
+Kiro's \texttt{requirements.md} files are closest to OpenSpec (cosine 0.65) and
+Conductor (0.62): they share OpenSpec's ``shall'' requirements but add user
+stories and acceptance criteria. Their similarity to the fixed set of five tools rises
+($+0.0090$ per month, CI $[+0.0032, +0.0126]$), and the rise holds without the
+1, 3, 5 or 10 largest repositories and when each of the 10 largest is left out
+(14 runs, $+0.0075$ to $+0.0100$). However, only one of the six per-tool trends
+(Claude Code) is clearly positive, so this sample-only result does not indicate
+convergence either.
+
+\paragraph{Answer to RQ3.}
+The templates of different SDD tools do not converge within the ten months. The
+apparent rise in average similarity comes from tools entering the comparison;
+for the same tool pairs the trend is flat, pairs move in both directions, and
+the largest movement is one tool changing its own format. Vendors shape the
+structure of their own tool's specs, but the tools keep distinct structures.
+
+% ------------------------------------------------------------- Threats
+\paragraph{RQ3 threats.}
+\begin{itemize}
+  \item \emph{Changing tool set.} Only three tools qualify before December
+        2025, so the all-tools mean mixes different sets of pairs. We base the
+        answer on the fixed set of pairs and the per-pair trends.
+  \item \emph{Binary markers.} The markers record whether a section is
+        present, not its order, wording or content; some are strict (a
+        ``Summary'' heading is not an overview) and two are near duplicates.
+        The heading check and the 14-marker run address this.
+  \item \emph{Path-based tool labels.} A tool label means a file sits in that
+        tool's folder layout, not that it follows the tool's template; 42\% of
+        Claude Code files are not specs. We rerun without them.
+  \item \emph{Vendor changes.} Template and prompt changes are dated only for
+        Spec Kit, OpenSpec and Spec Kitty, and a format can change through the
+        agent prompt as well as the template file.
+  \item \emph{Captured version.} Markers describe the file at the crawl, not
+        at its first commit (15\% of specs were edited later). The never-edited
+        run gives the same answer.
+  \item \emph{Short window and concentration.} Ten months, and small tools
+        such as Kitty Specs depend on a few repositories. We report no
+        forecasts.
+  \item \emph{Kiro sample.} The 100 Kiro repositories are curated, so the
+        Kiro results describe the sample only.
+\end{itemize}

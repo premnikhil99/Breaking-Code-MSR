@@ -1,0 +1,76 @@
+% Appendix: contributions statement (does not count toward the page limit).
+
+\section{Contributions statement}
+\label{sec:contributions}
+\setlist[itemize]{topsep=2pt,itemsep=1pt,parsep=0pt}
+
+\paragraph{Sai Venkatalaxmi Druthi Kommineni}
+\begin{itemize}
+  \item Built the data-preparation pipeline (filtering, de-duplication and the
+        analysis window) that produced the 22,604 repository--tool pairs in
+        Table~1, plus the caffeine and tie-break sensitivity datasets used in RQ1.
+  \item Set up DuckDB queries over the pinned SpecMine Parquet release, audited
+        the duplicate-content tie groups, and documented the filtering counts
+        and preprocessing decisions in the repository.
+  \item Worked with Young Hur on RQ2: identified the 203 multi-tool
+        repositories and their 220 tool pairs; Rater~1 for the 30 RQ2 switch
+        candidates, labeled independently.
+  \item Report and slides: wrote Section~\ref{sec:data} (dataset, filtering and
+        Table~1) and Section~\ref{sec:threats} (threats shared by all RQs);
+        prepared the design-pipeline, data and threats to validity slides.
+\end{itemize}
+
+\paragraph{Hetansh Shah}
+\begin{itemize}
+  \item Designed and ran the RQ1 analysis: monthly and cumulative adoptions
+        and each tool's share of new adoptions; produced Figure~1.
+  \item Ran the RQ1 sensitivity checks (caffeine, tie exclusion, reversed
+        dates, the Kiro sample, no Claude Code files) and explained the June
+        drop in Spec Kit's Success Criteria share.
+  \item Verified the prepared data and the RQ1 numbers with separate DuckDB
+        queries, reproducing all 22,604 repository--tool pairs.
+  \item Report and slides: wrote Section~\ref{sec:rq1} (RQ1 methodology,
+        results and sensitivity checks); prepared the two RQ1 slides (growth,
+        and robustness checks).
+\end{itemize}
+
+\paragraph{Young Hur}
+\begin{itemize}
+  \item Designed and ran the RQ2 analysis: each tool's active period in the
+        multi-tool repositories, classification of pairs as coexisting, switch
+        candidates or censored, the gap-threshold check, and sustained
+        coexistence.
+  \item Exported the switch candidates with example file paths for labeling,
+        and tabulated switch directions and tool combinations.
+  \item Rater~2: labeled the 30 RQ2 switch candidates independently; wrote
+        the labeling guide and the Cohen's kappa calculation.
+  \item Reran RQ2 without non-spec Claude Code files; produced Figure~2 and
+        Table~2.
+  \item Report and slides: wrote Section~\ref{sec:rq2} (RQ2 methodology,
+        results and threats) and the RQ2 documentation in the repository;
+        prepared the two RQ2 slides (coexistence, and the labeled switches).
+\end{itemize}
+
+\paragraph{Prem Nikhil Balla}
+\begin{itemize}
+  \item Designed and ran the RQ3 analysis: monthly template profiles over 15
+        section markers, pairwise cosine similarity, the trend slope with a
+        1,000-resample bootstrap interval, and per-pair trends; produced
+        Figure~3 and Table~3.
+  \item Showed that the rise in mean similarity comes from three tools entering
+        in December 2025, by repeating the trend on a fixed set of 10 pairs, and
+        linked Spec Kit's 6 October 2025 template change to the jump in its
+        Success Criteria share (5.7\% to 88.6\%).
+  \item Checked the markers against the real headings of 120 sampled specs,
+        found the vendor template-change dates, and ran the Kitty Specs drift
+        analysis, the Kiro robustness check and the robustness reruns in
+        Table~3.
+  \item Created the team repository, reviewed and merged the team's pull
+        requests, and wrote the repository README.
+  \item Report and slides: wrote Section~\ref{sec:rq3} (RQ3 methodology,
+        results and threats) and Sections~\ref{sec:intro}, \ref{sec:background},
+        \ref{sec:discussion} and~\ref{sec:conclusion} (Introduction, Background
+        and related work, Discussion, Conclusion), and checked the report's
+        numbers against the analysis outputs; prepared the four RQ3 slides and
+        the motivation, research questions and conclusion slides.
+\end{itemize}

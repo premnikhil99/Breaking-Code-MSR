@@ -19,7 +19,7 @@ python scripts/rq3_heading_inspection.py     # ~1 min; needs specmine.zip (see b
   (`shyamagarwal13/specmine-official`, same pinned commit as `analyze_rq1.py`) into
   `.cache/rq3-kiro-source/` (git-ignored) and records their SHA-256 in `kiro_summary.json`.
 - `rq3_heading_inspection.py` needs the raw Markdown, which is only in the full Zenodo release
-  (DOI 10.5281/zenodo.22102779, `specmine-zenodo/specs.jsonl.gz` inside the ~5 GB zip). Put
+  (DOI 10.5281/zenodo.22102780, `specmine-zenodo/specs.jsonl.gz` inside the ~5 GB zip). Put
   `specmine.zip` at the repository root; it is not in Git. Its outputs are committed, so the
   others can read the results without the zip. The 120 sampled specs are fixed in
   `data/rq3/heading_sample.csv`.
@@ -65,7 +65,7 @@ convergence, with small mixed movements between individual tools".
 | Analysis | Slope / month | 95% CI | Fixed-set slope | Fixed-set CI | Pairs up / down / unclear |
 | --- | --- | --- | --- | --- | --- |
 | Main (15 markers) | +0.0075 | [+0.0055, +0.0094] | +0.0029 (10 pairs) | [−0.0009, +0.0119] | 3 / 5 / 7 |
-| Never-edited specs only | +0.0075 | [+0.0050, +0.0087] | +0.0029 (3 pairs) | [+0.0014, +0.0046] | 3 / 5 / 7 |
+| Never-edited specs only | +0.0075 | [+0.0050, +0.0087] | +0.0030 (3 pairs) | [+0.0014, +0.0046] | 3 / 5 / 7 |
 | 14 markers (no `has_user_scenarios`) | +0.0080 | [+0.0060, +0.0100] | +0.0029 (10 pairs) | [−0.0015, +0.0113] | 3 / 6 / 6 |
 | Claude Code without command/agent/template files | +0.0073 | [+0.0047, +0.0087] | +0.0054 (6 pairs) | [+0.0034, +0.0072] | 2 / 5 / 8 |
 
@@ -274,6 +274,9 @@ are the result (checked 2026-11-10).
 
 `docs/figures/`: `rq3-mean-similarity.png` (trend plot), `rq3-pairwise-similarity.png`,
 `rq3-profile-heatmap.png`, `rq3-speckit-template-check.png`, `rq3-kiro-sample.png`.
+
+Report section for the team report (methodology, results, figure, sensitivity table, RQ3
+threats): [`docs/report/rq3.tex`](report/rq3.tex).
 
 ## Next steps for the final report
 
