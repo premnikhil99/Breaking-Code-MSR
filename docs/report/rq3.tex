@@ -1,19 +1,12 @@
-% RQ3 parts of the final report (Prem Nikhil Balla). Paste each block into the
-% matching section of the team report. Numbers come from data/rq3/summary.json,
+% Section 6: RQ3. Numbers come from data/rq3/summary.json,
 % trend_summary.csv, pair_trends.csv, monthly_profiles.csv,
 % kitty_specs_check_summary.csv, kiro_summary.json,
 % kiro_sensitivity_largest_repos.csv, template_changes.csv and
 % heading_agreement.csv. Figure: scripts/rq3_template_convergence.py
 % (docs/figures/rq3-mean-similarity.png; make docs/figures available as figures/).
 
-% ---------------------------------------------------------------- Introduction
-% One-sentence answer for the RQ list in the introduction:
-% RQ3: No. The tools keep distinct section structures; the average similarity
-% rises only because three tools enter the comparison in December 2025, and for
-% the same tool pairs it is flat, with pairs moving in both directions.
-
 % ------------------------------------------------------------- Methodology
-\subsection{Approach}
+\subsection{Methodology}
 \label{sec:method-rq3}
 
 \paragraph{Template profiles.}
@@ -79,7 +72,8 @@ OpenSpec specs consist of requirements (98\% of new specs) with scenarios
 Spec Kit specs have user stories (80\%), success criteria (73\%) and edge cases
 (71\%). Kitty Specs is close to Spec Kit, Agent OS combines user stories with
 an out-of-scope section, Conductor uses an overview with acceptance criteria,
-and Claude Code specs are free-form (no marker above 25\%). The two largest
+and Claude Code specs are free-form (its most common marker, Gherkin
+scenarios, appears in 25\% of specs). The two largest
 tools, Spec Kit and OpenSpec, stay far apart (cosine 0.31--0.43) with no trend
 ($-0.0006$ per month, CI $[-0.0012, +0.0001]$).
 
@@ -102,7 +96,7 @@ and Spec Kit--Agent OS ($-0.0069$).
 
 \paragraph{The largest movement is one tool changing its own format.}
 Kitty Specs, from the Spec Kitty tool, matches Spec Kit's profile almost
-exactly until March 2026 (cosine 0.99) and drops to 0.84 from April. Its new
+exactly in November--February (cosine 0.99) and drops to 0.84 in April--June. Its new
 specs largely stop using user-story headings (92\% in November--February, 14\%
 in April--June), ``(mandatory)'' labels (62\% to 8\%) and edge cases (86\% to
 41\%). Spec Kitty's template file kept these sections; what changed is its
@@ -174,8 +168,7 @@ for the same tool pairs the trend is flat, pairs move in both directions, and
 the largest movement is one tool changing its own format. Vendors shape the
 structure of their own tool's specs, but the tools keep distinct structures.
 
-% ------------------------------------------------- Threats (RQ3 items)
-% For the shared threats-to-validity section.
+% ------------------------------------------------------------- Threats
 \paragraph{RQ3 threats.}
 \begin{itemize}
   \item \emph{Changing tool set.} Only three tools qualify before December

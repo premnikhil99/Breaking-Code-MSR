@@ -5,7 +5,7 @@
 % Files: data.tex (dataset and preparation), rq1.tex, rq2.tex, rq3.tex (one per
 % RQ, owned by their authors), threats.tex (shared threats), references.bib.
 
-\documentclass[10pt]{article}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext,newtxmath}
@@ -16,6 +16,16 @@
 \setlist{nosep,leftmargin=1.4em}
 \graphicspath{{../}{./}}
 \setlength{\emergencystretch}{3em}
+% Layout: captions in small type and compact headings and float gaps (the main
+% text stays 11pt; the course allows other sizes for captions and tables).
+\usepackage[font=small,skip=4pt]{caption}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.8ex plus .5ex minus .2ex}{0.9ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.4ex plus .4ex minus .2ex}{0.7ex plus .2ex}
+\titlespacing*{\paragraph}{0pt}{0.9ex plus .3ex minus .2ex}{0.8em}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
 \title{Competing Tool Families in Spec-Driven Development:\\
 Growth, Coexistence, and Template Convergence}
@@ -86,17 +96,18 @@ three research questions:
 
 Together, the results describe a field that consolidates in adoption, with
 OpenSpec gaining on Spec Kit, while the tools' formats stay distinct and are
-set by each vendor. Section~\ref{sec:background} introduces SDD and the tools,
+set by each vendor. Section~\ref{sec:background} introduces SDD, the tools and related work,
 Section~\ref{sec:data} the dataset and the shared data preparation, and
-Sections~\ref{sec:rq1}--\ref{sec:rq3} each research question with its approach,
+Sections~\ref{sec:rq1}--\ref{sec:rq3} each research question with its methodology,
 results and specific threats. Section~\ref{sec:discussion} discusses the
 results together, Section~\ref{sec:threats} covers shared threats to validity,
 and Section~\ref{sec:conclusion} concludes.
 
 % ================================================================ Background
-\section{Spec-driven development tools}
+\section{Background and related work}
 \label{sec:background}
 
+\paragraph{Spec-driven development tools.}
 In SDD, a feature starts as a Markdown specification that an AI agent helps
 write and then implements, usually followed by a plan and a task list. The
 tools differ in where specs live and which sections a spec should have.
@@ -120,6 +131,29 @@ every file, 15 binary markers for common sections (for example overview,
 requirements, acceptance criteria, user stories, success criteria, edge cases,
 non-goals, EARS-style requirements and Gherkin scenarios). We use these markers
 to compare the tools' structures in RQ3.
+
+\paragraph{Research on SDD and agent context files.}
+Agarwal et al.~\cite{agarwal2026sdd}, who released SpecMine, study SDD through
+Reddit discussions, interviews with 21 practitioners and 266 repositories; they
+find that developers use SDD selectively, mostly for new features, and that
+specs carry implementation details that may help agents but decay over time.
+Hill~\cite{hill2026spec} tests vendor claims on 88,052 pull requests and finds
+that specification artifacts do not reduce defects. Mohsenimofidi et
+al.~\cite{mohsenimofidi2026context} find no established structure yet in the
+context files (such as \texttt{AGENTS.md}) of 466 open-source projects. These
+studies look at how specs are used and whether they help; we instead compare the
+SDD tools as competitors across the whole corpus.
+
+\paragraph{Competing tools, migration and templates.}
+Golzadeh et al.~\cite{golzadeh2022ci} trace the rise and fall of CI services on
+GitHub: GitHub Actions became dominant within about 18 months while Travis CI
+declined, partly through migration. He et al.~\cite{he2021migrations} find
+that Java library migrations concentrate in a few domains and are highly
+unidirectional. RQ1 and RQ2 apply the same view of adoption, co-usage and
+migration to SDD tools, and our switches also run mostly one way. On templates,
+S{\"u}l{\"u}n et al.~\cite{sulun2024issue} find issue templates in 99 of 100 large
+GitHub projects, with a shift towards more structured templates; RQ3 asks
+whether the templates that SDD tools ship lead to a shared spec structure.
 
 % ================================================================ Data
 \input{data}
@@ -147,8 +181,8 @@ to compare the tools' structures in RQ3.
 RQ1 and RQ2 point the same way: OpenSpec's share of new adoptions rose from
 1\% to 53\% over the ten months, and most confirmed switches go from Spec Kit to
 OpenSpec. Yet RQ3 shows that this competition does not pull the formats
-together. Spec Kit and OpenSpec, the two largest tools, remain the least
-similar pair (cosine 0.31--0.43) with no trend. Developers seem to choose
+together. Spec Kit and OpenSpec, the two largest tools, remain one of the least
+similar pairs (cosine 0.31--0.43) with no trend. Developers seem to choose
 between formats rather than blend them, so the field consolidates in usage
 while the formats stay distinct.
 
@@ -191,7 +225,17 @@ window, study who adopts SDD (newcomers or experienced maintainers, languages
 and team sizes) and how adoption spreads across ecosystems, and use SpecMine's
 pull-request layer to see how specs change during review.
 
+% References and the appendix each start on a new page (they do not count
+% toward the 10-page limit); references in small type so they fit on one page.
+\clearpage
+{\small
 \bibliographystyle{plain}
-\bibliography{references}
+\bibliography{references}}
+
+% ================================================================ Appendix
+\clearpage
+\appendix
+\titleformat{\section}{\normalfont\Large\bfseries}{Appendix:}{0.5em}{}
+\input{contributions}
 
 \end{document}

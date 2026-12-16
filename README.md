@@ -30,18 +30,38 @@ python scripts/rq3_kitty_specs_check.py
 python scripts/rq3_heading_inspection.py     # needs the Zenodo specmine.zip at the repository root
 ```
 
+`rq3_heading_inspection.py` reads raw spec text from the SpecMine v1.0 archive
+on Zenodo (doi:10.5281/zenodo.22102780); download `specmine.zip` from there and
+place it at the repository root. Every other script reads the pinned Hugging
+Face revision or the committed files in `data/`.
+
+## Report tables and figures
+
+The LaTeX source of the final report is in `docs/report/` (see its README).
+
+| Report item | Script | Output |
+| --- | --- | --- |
+| Table 1 (filtering steps) | `scripts/prepare_specmine.py` | `data/processed/filtering_counts.csv` |
+| Figure 1 (RQ1 cumulative adoption and shares) | `scripts/analyze_rq1.py` | `docs/figures/rq1-cumulative-and-share.png`, `data/rq1/` |
+| Figure 2 (RQ2 pair classes and switch directions) | `scripts/analyze_rq2.py`, `scripts/rq2_report_figure.py` | `docs/figures/rq2-report.pdf`, `data/rq2/summary.json` |
+| Table 2 (RQ2 with and without non-spec Claude Code files) | `scripts/rq2_claude_code_sensitivity.py` | `data/rq2/sensitivity_claude_code_cleaned.json` |
+| RQ2 Cohen's kappa and final labels | `scripts/rq2_kappa.py` | `data/rq2/kappa.json`, `data/rq2/switch_candidates_labeling.csv` |
+| Figure 3 (RQ3 mean pairwise similarity) | `scripts/rq3_template_convergence.py` | `docs/figures/rq3-mean-similarity.png`, `data/rq3/mean_similarity.csv` |
+| Table 3 (RQ3 trends and robustness runs) | `scripts/rq3_template_convergence.py` | `data/rq3/trend_summary.csv`, `data/rq3/pair_trends.csv` |
+| RQ3 Kiro sample, Kitty Specs drift, heading check | `scripts/rq3_kiro_sample.py`, `scripts/rq3_kitty_specs_check.py`, `scripts/rq3_heading_inspection.py` | `data/rq3/kiro_summary.json`, `data/rq3/kitty_specs_check_summary.csv`, `data/rq3/heading_agreement.csv` |
+
 `scripts/rq2_kappa.py` computes Cohen's kappa from the two raters' labels in
 `data/rq2/switch_candidates_labeling.csv` (result in `data/rq2/kappa.json`).
 
 ## Data preparation
 
-This repository contains the reproducible preprocessing pipeline for the CS 520
-midterm report. It queries the **full SpecMine v1.0 Parquet mirror** with DuckDB;
+`scripts/prepare_specmine.py` is the reproducible preprocessing pipeline shared
+by all three RQs. It queries the **full SpecMine v1.0 Parquet mirror** with DuckDB;
 it does not use the 500-repository sample or generate substitute records.
 
 ## Run the pipeline
 
-From this directory, install the dependency and run:
+From the repository root, install the dependency and run:
 
 ```bash
 python -m pip install -r requirements.txt

@@ -1,16 +1,9 @@
-% RQ2 parts of the final report (Young Hur). Paste each block into the matching
-% section of the team report. Numbers come from data/rq2/summary.json,
+% Section 5: RQ2. Numbers come from data/rq2/summary.json,
 % kappa.json, switch_candidates_labeling.csv and
 % sensitivity_claude_code_cleaned.json. Figure: scripts/rq2_report_figure.py.
 
-% ---------------------------------------------------------------- Introduction
-% One-sentence answer for the RQ list in the introduction:
-% RQ2: Using more than one SDD tool is rare (203 of 22,393 repositories). When it
-% happens the tools mostly overlap in time, and real switches are few (19
-% confirmed) and run mostly from Spec Kit to OpenSpec.
-
 % ------------------------------------------------------------- Methodology
-\subsection{Approach}
+\subsection{Methodology}
 \label{sec:method-rq2}
 
 \paragraph{Data.}
@@ -118,7 +111,7 @@ confirmed switches are unchanged.
     \hline
     Multi-tool repositories & 203 & 172 \\
     Tool pairs & 220 & 184 \\
-    Coexist (30+ days overlap) & 108 (19) & 85 (15) \\
+    Coexist (of these, 30+ days overlap) & 108 (19) & 85 (15) \\
     Short gap & 77 & 68 \\
     Switch candidates, uncensored & 30 & 29 \\
     Switch candidates, censored & 5 & 2 \\
@@ -133,8 +126,7 @@ often only for a moment in a single commit. Replacing one tool with another
 happens in 19 confirmed cases among 203 multi-tool repositories, and most of
 these move from Spec Kit to OpenSpec.
 
-% ------------------------------------------------- Threats (RQ2 items)
-% For the shared threats-to-validity section.
+% ------------------------------------------------------------- Threats
 \paragraph{RQ2 threats.}
 \begin{itemize}
   \item \emph{Right censoring.} 48.8\% of all pairs were active in the last
