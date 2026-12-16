@@ -46,7 +46,7 @@ or replace one another, and whether their templates converge. After filtering we
 analyze 22,604 repository--tool pairs. New adoptions grew from 665 in September
 2025 to a peak of 3,349 in May 2026, and OpenSpec overtook Spec Kit in monthly
 new adoptions in March 2026. Only 203 repositories (0.9\%) use more than one
-tool; their tools mostly overlap in time, and two raters ($\kappa = 0.62$)
+tool; about half of their tool pairs overlap in time, and two raters ($\kappa = 0.62$)
 confirmed 19 switches, 10 of them from Spec Kit to OpenSpec. Template profiles
 built from 15 section markers do not converge: the average similarity between
 tools rises only because new tools enter the comparison, and for a fixed set of
@@ -83,8 +83,8 @@ three research questions:
         adoptions in March 2026 while Spec Kit kept the larger cumulative total.
   \item[RQ2] \emph{In repositories using more than one tool, do the tools run in
         parallel or does one replace another?} Using more than one tool is rare
-        (203 of 22,393 repositories). When it happens the tools mostly overlap
-        in time, and real switches are few (19 confirmed, with substantial
+        (203 of 22,393 repositories). When it happens, about half of the tool
+        pairs overlap in time, and real switches are few (19 confirmed, with substantial
         agreement between raters, $\kappa = 0.62$~\cite{cohen1960,landis1977})
         and run mostly from Spec Kit to OpenSpec.
   \item[RQ3] \emph{Do the section structures of specs from different tools
@@ -204,8 +204,8 @@ enter it, so trends should be checked on a fixed set of tools.
 giving each repository equal weight shrinks the drop in Spec Kit's
 success-criteria share from 29 to 12 percentage points. (3)~\emph{Attribution:} path-based tool labels are
 noisy (42\% of Claude Code files are not specs). (4)~\emph{Timing:} most
-``coexistence'' is two tools added in one commit (57 of 108 overlaps last zero
-days), so overlap length matters as much as overlap.
+``coexistence'' lasts zero days, often two tools added in one commit (57 of 108
+overlaps), so overlap length matters as much as overlap.
 
 % ================================================================ Threats
 \input{threats}
@@ -217,7 +217,8 @@ days), so overlap length matters as much as overlap.
 Using 22,604 repository--tool pairs from SpecMine, we found that SDD adoption
 grew quickly between September 2025 and June 2026, with OpenSpec overtaking
 Spec Kit in new adoptions; that repositories rarely use more than one tool and
-mostly use them together when they do, with 19 confirmed switches that run
+that about half of the tool pairs overlap in time when they do, with 19
+confirmed switches that run
 mainly from Spec Kit to OpenSpec; and that the tools' spec templates do not
 converge, since the apparent rise in similarity comes from tools entering the
 comparison. Future work could follow the ecosystem beyond this ten-month
